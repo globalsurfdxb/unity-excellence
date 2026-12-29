@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import gsap from "gsap";
 import type { SplitText } from "gsap/SplitText";
 import { motion, type Variants } from "motion/react";
@@ -37,6 +37,8 @@ const draw = (axis: "scaleX" | "scaleY", delay = 0) =>
 const Testimonials = ({ data }: Props) => {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
+  // held while the mouse is over the quote or the keyboard is in the section, so there is time to read
+  const [held, setHeld] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const quotes = useRef<(HTMLQuoteElement | null)[]>([]);
   const authors = useRef<(HTMLDivElement | null)[]>([]);
@@ -140,8 +142,8 @@ const Testimonials = ({ data }: Props) => {
   }, [active, total]);
 
   useEffect(() => {
-    timer.current?.paused(!inView);
-  }, [active, inView]);
+    timer.current?.paused(!inView || held);
+  }, [active, inView, held]);
 
   useEffect(
     () => () => {
@@ -153,6 +155,8 @@ const Testimonials = ({ data }: Props) => {
   return (
     <section
       {...swipe}
+      onFocus={(e: FocusEvent) => e.target.matches(":focus-visible") && setHeld(true)}
+      onBlur={() => setHeld(false)}
       className="section-spacing touch-pan-y select-none"
     >
       <div className="container">
@@ -199,6 +203,8 @@ const Testimonials = ({ data }: Props) => {
           </div>
 
           <div
+            onPointerEnter={(e: PointerEvent) => e.pointerType === "mouse" && setHeld(true)}
+            onPointerLeave={() => setHeld(false)}
             className="relative mt-(--flow-20) grid [grid-area:quote] lg:mt-100 lg:ml-40 lg:max-w-[calc(100%-9vw-var(--space-40))]"
           >
             {data.items.map((item, i) => (
