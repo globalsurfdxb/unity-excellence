@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useMotionTemplate, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { aboutData } from "../data";
 import CommonButton from "@/app/components/common/CommonButton";
+import { useIntroCue } from "@/app/components/common/introCue";
 
 type Props = {
   data: typeof aboutData;
@@ -25,6 +26,8 @@ const SHARPEN = 0.6;
 
 // also runs during server render, where there is no window
 const screenHeight = () => (typeof window === "undefined" ? 1 : window.innerHeight);
+// below md the images are one row under the text instead of around it, and the section simply follows the hero
+const isStacked = () => window.innerWidth < 768;
 
 const ParallaxImage = ({ src, alt, offset, fade = false }: ParallaxImageProps) => {
   const { scrollY } = useScroll();
@@ -100,23 +103,29 @@ const About = ({ data }: Props) => {
   const [topRow, bottomRow] = [data.images.slice(0, 2), data.images.slice(2, 4)];
   const textRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  const introCued = useIntroCue();
   const { scrollY } = useScroll();
   // the lower images start below their spot and would peek into the strip under the hero at the top of the page;
   // that strip stays white and opens up as the hero lifts
   const clipPath = useTransform(scrollY, (v) => `inset(0 0 ${Math.max(HERO_GAP - v, 0)}px 0)`);
 
   // the text sits under the hero curtain, so "in view" fires too early;
-  // wait until the hero's bottom edge has passed the middle of the text
+  // wait until the hero's bottom edge has passed the middle of the text.
+  // below md nothing covers the text, but it can be on screen from the start, so it waits for the site intro instead
   const check = (scroll: number) => {
     if (shown || !textRef.current) return;
     const { top, height } = textRef.current.getBoundingClientRect();
     const middle = top + height / 2;
+    if (isStacked()) {
+      if (introCued && middle < window.innerHeight) setShown(true);
+      return;
+    }
     const heroBottom = window.innerHeight - HERO_GAP - scroll;
     if (heroBottom < middle && middle < window.innerHeight) setShown(true);
   };
   useMotionValueEvent(scrollY, "change", check);
-  // covers a reload that restores the page mid-scroll
-  useEffect(() => check(scrollY.get()), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // covers a reload that restores the page mid-scroll, and text already on screen when the site intro ends
+  useEffect(() => check(scrollY.get()), [introCued]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     // pinned to the bottom of the screen while the hero scrolls up over it, then scrolls on with the page once fully uncovered;
