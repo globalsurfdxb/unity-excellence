@@ -25,10 +25,6 @@ const SHARPEN = 0.6;
 
 // also runs during server render, where there is no window
 const screenHeight = () => (typeof window === "undefined" ? 1 : window.innerHeight);
-// below md the text sits right under the images instead of between them
-const isStacked = () => typeof window !== "undefined" && window.innerWidth < 768;
-// below md the drift is shortened to this share of the offset
-const STACKED_SCALE = 0.15;
 
 const ParallaxImage = ({ src, alt, offset, fade = false }: ParallaxImageProps) => {
   const { scrollY } = useScroll();
@@ -36,8 +32,6 @@ const ParallaxImage = ({ src, alt, offset, fade = false }: ParallaxImageProps) =
   // keeps drifting the whole time the section is on screen, not only until it settles
   const y = useTransform(scrollY, (v) => {
     const progress = Math.min(v / (screenHeight() * TRAVEL), 1);
-    // below md: start in place and only drift up, so the images never move down into the text below them
-    if (isStacked()) return -offset * STACKED_SCALE * 2 * progress;
     return offset * (1 - 2 * progress);
   });
   // sharpens while the hero scrolls away
@@ -45,11 +39,41 @@ const ParallaxImage = ({ src, alt, offset, fade = false }: ParallaxImageProps) =
   const filter = useMotionTemplate`blur(${blurAmount}px)`;
 
   return (
-    <motion.div style={{ y, filter }} className="relative size-[70px] overflow-hidden rounded-[10px] will-change-transform sm:size-[85px] lg:size-[100px] xl:size-150">
+    <motion.div style={{ y, filter }} className="relative size-[85px] overflow-hidden rounded-[10px] will-change-transform lg:size-[100px] xl:size-150">
       <Image src={src} alt={alt} fill sizes="150px" className="object-cover" />
       {/* fade moves with the image */}
       {fade && <div className="absolute inset-x-0 bottom-0 h-[85%] bg-linear-to-b from-background/0 to-background opacity-70" />}
     </motion.div>
+  );
+};
+
+// below md: left to right, as indexes into the images
+const STRIP_ORDER = [2, 0, 1, 3];
+// at a 390px screen the images are 104px with 7.7px between them; the row is this much wider than the screen
+const STRIP_OVERFLOW = 12.6;
+// screens of scroll over which the row slides across, from its first image fully in view to its last,
+// and by which its images are sharp
+const STRIP_TRAVEL = 1.2;
+const STRIP_SHARPEN = 0.4;
+
+// below md: one row of images from edge to edge, sliding sideways a little as the page scrolls
+const ImageStrip = ({ images }: { images: Props["data"]["images"] }) => {
+  const { scrollY } = useScroll();
+  const x = useTransform(scrollY, (v) => `${-STRIP_OVERFLOW * Math.min(v / (screenHeight() * STRIP_TRAVEL), 1)}vw`);
+  const blurAmount = useTransform(scrollY, (v) => BLUR * (1 - Math.min(v / (screenHeight() * STRIP_SHARPEN), 1)));
+  const filter = useMotionTemplate`blur(${blurAmount}px)`;
+
+  return (
+    <div className="mt-[30px] overflow-x-clip md:hidden">
+      <motion.div style={{ x, filter }} className="flex w-max gap-[1.975vw] will-change-transform">
+        {STRIP_ORDER.map((i) => (
+          <div key={images[i].src} className="relative size-[26.67vw] overflow-hidden rounded-[6.3px]">
+            <Image src={images[i].src} alt={images[i].alt} fill sizes="27vw" className="object-cover" />
+            <div className="absolute inset-x-0 bottom-0 h-[56%] bg-linear-to-b from-background/0 to-background opacity-70" />
+          </div>
+        ))}
+      </motion.div>
+    </div>
   );
 };
 
@@ -96,12 +120,13 @@ const About = ({ data }: Props) => {
 
   return (
     // pinned to the bottom of the screen while the hero scrolls up over it, then scrolls on with the page once fully uncovered;
-    // only on screens tall enough to show the whole section, so none of it is cut off while pinned
-    <motion.section style={{ clipPath }} className="section-spacing [@media(min-height:700px)]:sticky [@media(min-height:700px)]:bottom-0">
-      {/* md–lg: images and text share one grid cell, so the section grows if the text is taller than the images;
+    // only from md, and on screens tall enough to show the whole section, so none of it is cut off while pinned
+    <motion.section style={{ clipPath }} className="section-spacing max-md:[clip-path:none]! md:[@media(min-height:700px)]:sticky md:[@media(min-height:700px)]:bottom-0">
+      {/* below md: only the text here, with the images in a row of their own below it.
+          md–lg: images and text share one grid cell, so the section grows if the text is taller than the images;
           from lg the text is absolutely positioned over the images as before */}
       <div className="container relative md:grid">
-        <div className="relative md:[grid-area:1/1] md:flex md:flex-col md:justify-between">
+        <div className="relative max-md:hidden md:[grid-area:1/1] md:flex md:flex-col md:justify-between">
           <div className="flex justify-between px-50">
             {topRow.map((image, i) => (
               <ParallaxImage key={image.src} src={image.src} alt={image.alt} offset={OFFSETS[i]} />
@@ -114,7 +139,7 @@ const About = ({ data }: Props) => {
           </div>
         </div>
 
-        <div ref={textRef} className="mt-60 flex flex-col items-center text-center md:relative md:[grid-area:1/1] md:mt-0 lg:absolute lg:inset-0">
+        <div ref={textRef} className="flex flex-col items-center text-center md:relative md:[grid-area:1/1] lg:absolute lg:inset-0 lg:[grid-area:auto]">
           <motion.h2 {...reveal(shown, 0.4, TITLE_ELASTIC)} className="section-title max-w-[18.3em] md:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+85px+30px)))] lg:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+100px+40px)))] xl:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+150px+40px)))] bg-linear-[var(--gradient-angle)] from-primary from-[21.05%] to-primary-light to-[84.98%] animate-gradient-wave bg-clip-text text-transparent">
             {data.title}
           </motion.h2>
@@ -130,6 +155,7 @@ const About = ({ data }: Props) => {
           </motion.div>
         </div>
       </div>
+      <ImageStrip images={data.images} />
     </motion.section>
   );
 };
