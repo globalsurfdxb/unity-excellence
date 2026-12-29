@@ -32,7 +32,8 @@ const Footer = ({ data }: Props) => {
     <footer
       className={`relative overflow-hidden xl:sticky xl:bottom-0 xl:z-0 section-top-spacing max-md:pt-[clamp(50px,50px+(100vw-420px)*30/348,80px)] pb-60 max-md:pb-[clamp(15px,15px+(100vw-420px)*28/348,43px)] min-[1900px]:pb-[64px] transition-[border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${atEnd ? "rounded-t-[20px] md:rounded-t-[40px]" : "rounded-t-none"}`}
     >
-      <Image src={data.background} alt="" fill className="object-cover pointer-events-none" />
+      {/* on phones it is stretched rather than cropped, so the whole beam of light shows, as in the design */}
+      <Image src={data.background} alt="" fill sizes="100vw" className="object-cover max-md:object-fill pointer-events-none" />
       <div className="container pointer-events-none absolute inset-x-0 top-0">
         <Image src={data.bgShape} alt="" width={542} height={333} className="pointer-events-none ml-auto block h-auto max-w-[36%] 3xl:max-w-[60%] opacity-60" />
       </div>
