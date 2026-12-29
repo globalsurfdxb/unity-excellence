@@ -12,13 +12,13 @@ type Props = {
 const NewsCard = ({ image, title, category, date, href }: Props) => {
   return (
     <Link href={href} data-reveal="card" className="group flex h-full flex-col overflow-hidden rounded-[10px]">
-      <div data-reveal="media" className="relative aspect-[407/234] min-[1900px]:min-h-[234px] overflow-hidden rounded-b-[10px] [clip-path:inset(var(--clip,0%)_0_0_0)]">
+      <div data-reveal="media" className="relative aspect-[265/132] overflow-hidden rounded-b-[10px] md:aspect-[407/234] min-[1900px]:min-h-[234px] [clip-path:inset(var(--clip,0%)_0_0_0)]">
         <div data-reveal="zoom" className="absolute inset-0">
           <Image src={image} alt={title} fill className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
         </div>
       </div>
 
-      <div className="relative isolate flex min-h-[160px] flex-1 md:min-h-[200px] lg:min-h-[240px] flex-col justify-between gap-40 overflow-hidden rounded-t-[10px] bg-cream-background p-30 3xl:min-h-[300px]">
+      <div className="relative isolate flex min-h-[142px] flex-1 md:min-h-[200px] lg:min-h-[240px] flex-col justify-between gap-[40px] overflow-hidden rounded-t-[10px] bg-cream-background p-[20px] md:gap-40 md:p-30 3xl:min-h-[300px]">
         {/* navy fills drop from the top and rise from the bottom at once; each covers a little past the middle,
             so their curved edges meet and overlap, flattening as they land */}
         <span
