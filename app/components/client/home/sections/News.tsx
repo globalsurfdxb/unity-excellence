@@ -30,7 +30,7 @@ const News = ({ data }: Props) => {
           </div>
         </div>
 
-        <div ref={listRef} className="mt-50">
+        <div ref={listRef} className="mt-[20px] md:mt-50">
           <Swiper
             grabCursor
             onSwiper={(swiper) => setDraggable(!swiper.isLocked)}
