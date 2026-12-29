@@ -38,13 +38,13 @@ const News = ({ data }: Props) => {
             onSwiper={(swiper) => setDraggable(!swiper.isLocked)}
             onLock={() => setDraggable(false)}
             onUnlock={() => setDraggable(true)}
-            className={`{ ${draggable ? "[&_a]:cursor-grab [&_a:active]:cursor-grabbing" : "" } max-sm:!overflow-visible`}
-            slidesPerView={1.2}
+            className={`{ ${draggable ? "[&_a]:cursor-grab [&_a:active]:cursor-grabbing" : "" } max-md:!overflow-visible`}
+            // below md the cards set their own width
+            slidesPerView="auto"
             speed={800}
-            spaceBetween={20}
+            spaceBetween={14}
             breakpoints={{
-              590: { slidesPerView: 1.6 },
-              640: { slidesPerView: 2 },
+              768: { slidesPerView: 2, spaceBetween: 20 },
               950: { slidesPerView: 3, spaceBetween: 15 },
               1024: { slidesPerView: 3, spaceBetween: 24 },
               1280: { slidesPerView: 4, spaceBetween: 30 },
@@ -52,7 +52,7 @@ const News = ({ data }: Props) => {
             }}
           >
             {data.news.map((item) => (
-              <SwiperSlide key={item.title} className="h-auto!">
+              <SwiperSlide key={item.title} className="h-auto! max-md:w-[clamp(265px,265px+(100vw-420px)*65/348,330px)]!">
                 <NewsCard {...item} />
               </SwiperSlide>
             ))}
