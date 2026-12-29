@@ -125,6 +125,14 @@ export const testimonialsData = {
       role: "Owners Association Board Member",
       place: "Harmony Residences, Dubai",
     },
+    // the same quote again until the real second one arrives
+    {
+      quote:
+        "Unity Excellence has brought a new level of transparency and efficiency to our community. Their proactive approach, attention to detail, and commitment to residents make a noticeable difference in everyday living.",
+      name: "Ahmed Rahman",
+      role: "Owners Association Board Member",
+      place: "Harmony Residences, Dubai",
+    },
   ],
 };
 
