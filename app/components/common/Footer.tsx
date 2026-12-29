@@ -30,7 +30,7 @@ const Footer = ({ data }: Props) => {
 
   return (
     <footer
-      className={`relative overflow-hidden xl:sticky xl:bottom-0 xl:z-0 section-top-spacing pb-60 min-[1900px]:pb-[64px] transition-[border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${atEnd ? "rounded-t-[20px] md:rounded-t-[40px]" : "rounded-t-none"}`}
+      className={`relative overflow-hidden xl:sticky xl:bottom-0 xl:z-0 section-top-spacing max-md:pt-[clamp(50px,50px+(100vw-420px)*30/348,80px)] pb-60 max-md:pb-[clamp(15px,15px+(100vw-420px)*28/348,43px)] min-[1900px]:pb-[64px] transition-[border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${atEnd ? "rounded-t-[20px] md:rounded-t-[40px]" : "rounded-t-none"}`}
     >
       <Image src={data.background} alt="" fill className="object-cover pointer-events-none" />
       <div className="container pointer-events-none absolute inset-x-0 top-0">
