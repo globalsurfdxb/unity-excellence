@@ -67,14 +67,14 @@ const Header = ({ data }: Props) => {
               alt=""
               width={20}
               height={15}
-              className={`pointer-events-none h-auto w-4 lg:w-5 transition-[filter] duration-200 ease-linear ${solid ? "group-hover:brightness-0 group-hover:invert" : "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"}`}
+              className={`pointer-events-none h-auto w-[14px] md:w-4 lg:w-5 transition-[filter] duration-200 ease-linear ${solid ? "group-hover:brightness-0 group-hover:invert" : "brightness-0 invert group-hover:brightness-100 group-hover:invert-0"}`}
             />
           </button>
 
           <Link href="/" aria-label="Unity Excellence home" data-intro="header-logo" className="justify-self-center">
             {/* height stays auto in both states so it animates with the width instead of snapping */}
             <Image src={data.logo} alt="Unity Excellence" width={129} height={114} preload
-              className={`h-auto pointer-events-none transition-[width,filter] duration-800 ease-[cubic-bezier(0.65,0,0.35,1)] ${scrolled ? "w-[70px] lg:w-[80px] 2xl:w-[90px] 3xl:w-[100px]" : "w-[80px] lg:w-[100px] 2xl:w-[110px] 3xl:w-[128.44px]"} ${solid ? "" : "brightness-0 invert"}`}
+              className={`h-auto pointer-events-none transition-[width,filter] duration-800 ease-[cubic-bezier(0.65,0,0.35,1)] ${scrolled ? "w-[70px] lg:w-[80px] 2xl:w-[90px] 3xl:w-[100px]" : "w-[79px] md:w-[80px] lg:w-[100px] 2xl:w-[110px] 3xl:w-[128.44px]"} ${solid ? "" : "brightness-0 invert"}`}
             />
           </Link>
 
