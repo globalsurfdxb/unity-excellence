@@ -9,7 +9,8 @@ type Props = {
 
 const Hero = ({ data }: Props) => {
   return (
-    <section className="relative z-10 h-[calc(100svh-19px)] overflow-hidden rounded-b-[20px] xl:rounded-b-[40px]">
+    // below md the section is three quarters of the screen, or as tall as its content where that is more
+    <section className="relative z-10 max-md:grid max-md:min-h-[75svh] md:h-[calc(100svh-19px)] overflow-hidden rounded-b-[20px] xl:rounded-b-[40px]">
       <Image
         src={data.image}
         alt={data.imageAlt}
