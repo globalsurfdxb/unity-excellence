@@ -37,7 +37,7 @@ const SocialLink = ({ label, icon, href }: Props) => {
         alt=""
         width={24}
         height={24}
-        className="pointer-events-none max-lg:size-[22px] brightness-0 invert transition-[filter] duration-200 ease-linear group-hover:brightness-100 group-hover:invert-0"
+        className="pointer-events-none max-lg:size-[18px] brightness-0 invert transition-[filter] duration-200 ease-linear group-hover:brightness-100 group-hover:invert-0"
       />
     </a>
   );
