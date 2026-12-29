@@ -39,7 +39,7 @@ const Footer = ({ data }: Props) => {
       </div>
 
       <div className="container relative">
-        <div className="grid gap-40">
+        <div className="grid gap-40 max-md:gap-0">
           {/* row 1: from lg the contact details follow the title at a set distance;
               under lg this wrapper drops out and both sit in the grid */}
           <div className="contents lg:flex lg:items-start lg:gap-x-[110px] min-[1900px]:gap-x-[115px]">
@@ -49,7 +49,7 @@ const Footer = ({ data }: Props) => {
                 initial="hidden"
                 animate={introShown ? "show" : "hidden"}
                 variants={moveUpV4(0.15)}
-                className="text-description mt-20 max-w-[27.65em] text-white/70"
+                className="text-description mt-20 max-w-[27.65em] text-white/70 max-md:mt-(--flow-10) max-md:max-w-[23.5em]"
               >
                 {data.description}
               </motion.p>
@@ -57,13 +57,13 @@ const Footer = ({ data }: Props) => {
                 initial="hidden"
                 animate={introShown ? "show" : "hidden"}
                 variants={moveUpV4(0.35)}
-                className="mt-40"
+                className="mt-40 max-md:mt-(--flow-20)"
               >
                 <CommonButton label={data.button.label} href={data.button.href} />
               </motion.div>
             </div>
             {/* below lg the logo sits on the right of the contact details (the row-3 logo is hidden there) */}
-            <div className="mt-3 lg:shrink-0 max-lg:flex max-lg:items-start max-lg:justify-between max-lg:gap-20">
+            <div className="mt-3 max-md:mt-(--flow-30) lg:shrink-0 max-lg:flex max-lg:items-start max-lg:justify-between max-lg:gap-20">
               <div>
                 <motion.a
                   href={`tel:${data.contact.phone.replace(/\s/g, "")}`}
@@ -79,7 +79,7 @@ const Footer = ({ data }: Props) => {
                   initial="hidden"
                   animate={introShown ? "show" : "hidden"}
                   variants={moveUpV4(0.35)}
-                  className="text-subtitle mt-[10px] block underline text-white w-fit"
+                  className="text-subtitle mt-[10px] max-md:mt-[8px] block underline text-white w-fit"
                 >
                   {data.contact.email}
                 </motion.a>
@@ -87,7 +87,7 @@ const Footer = ({ data }: Props) => {
                   initial="hidden"
                   animate={introShown ? "show" : "hidden"}
                   variants={moveUpV4(0.45)}
-                  className="text-description mt-20 whitespace-pre-line text-white/70 w-fit"
+                  className="text-description mt-20 max-md:mt-(--flow-20) whitespace-pre-line text-white/70 w-fit"
                 >
                   {data.contact.address}
                 </motion.p>
@@ -101,7 +101,7 @@ const Footer = ({ data }: Props) => {
           </div>
 
           {/* row 2 */}
-          <EdgeLine height="h-2.5 3xl:h-3.75" color="border-white/20" direction="center" />
+          <EdgeLine height="h-2 md:h-2.5 3xl:h-3.75" color="border-white/20" direction="center" className="max-md:my-(--flow-30)" />
 
           {/* row 3 */}
           {/* from lg the links sit at a set distance from the icons, which hold the right edge */}
@@ -116,7 +116,7 @@ const Footer = ({ data }: Props) => {
             {/* links start slightly bunched and spread out to their spacing once uncovered, easing just past it before settling */}
             <nav
               ref={navRef}
-              className={`flex flex-wrap gap-y-20 transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
+              className={`flex flex-wrap gap-y-20 max-md:mt-(--flow-25) transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
             >
               {data.navLinks.map((link) => (
                 <Link
@@ -131,7 +131,7 @@ const Footer = ({ data }: Props) => {
             {/* the reverse of the links: icons start slightly spread and close in, easing just past their gap before settling */}
             <div
               ref={socialsRef}
-              className={`flex transition-[gap] lg:shrink-0 duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2.5" : "gap-4"}`}
+              className={`flex max-md:mt-(--flow-25) transition-[gap] lg:shrink-0 duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2.5" : "gap-4"}`}
             >
               {data.socials.map((social) => (
                 <SocialLink key={social.label} {...social} />
@@ -140,7 +140,7 @@ const Footer = ({ data }: Props) => {
           </div>
         </div>
 
-        <div className="mt-100 flex flex-col-reverse gap-20 text-description-2 text-white/40 md:flex-row md:items-center md:justify-between">
+        <div className="mt-100 max-md:mt-(--flow-30) flex flex-col-reverse gap-20 text-description-2 text-white/40 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-x-40 gap-y-[10px]">
             {data.legalLinks.map((link) => (
               <Link key={link.label} href={link.href} className="transition-colors duration-400 hover:text-white">
