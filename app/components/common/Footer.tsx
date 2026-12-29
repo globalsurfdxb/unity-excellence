@@ -131,7 +131,7 @@ const Footer = ({ data }: Props) => {
             {/* the reverse of the links: icons start slightly spread and close in, easing just past their gap before settling */}
             <div
               ref={socialsRef}
-              className={`flex max-md:mt-(--flow-25) transition-[gap] lg:shrink-0 duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2.5" : "gap-4"}`}
+              className={`flex max-md:mt-(--flow-25) transition-[gap] lg:shrink-0 duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2 md:gap-2.5" : "gap-4"}`}
             >
               {data.socials.map((social) => (
                 <SocialLink key={social.label} {...social} />

@@ -20,7 +20,7 @@ const SocialLink = ({ label, icon, href }: Props) => {
       target="_blank"
       rel="noopener noreferrer"
       {...pressScale}
-      className="group relative isolate flex size-[48px] max-lg:size-(--btn-size) items-center justify-center overflow-hidden rounded-full border border-border-color/20"
+      className="group relative isolate flex size-[48px] max-lg:size-[clamp(36px,36px+(100vw-420px)*8/604,44px)] items-center justify-center overflow-hidden rounded-full border border-border-color/20"
     >
       {/* on hover one fill drops from the top and one rises from the bottom, meeting in the middle */}
       <span
@@ -37,7 +37,7 @@ const SocialLink = ({ label, icon, href }: Props) => {
         alt=""
         width={24}
         height={24}
-        className="pointer-events-none max-lg:size-[18px] brightness-0 invert transition-[filter] duration-200 ease-linear group-hover:brightness-100 group-hover:invert-0"
+        className="pointer-events-none max-lg:size-[22px] brightness-0 invert transition-[filter] duration-200 ease-linear group-hover:brightness-100 group-hover:invert-0"
       />
     </a>
   );
