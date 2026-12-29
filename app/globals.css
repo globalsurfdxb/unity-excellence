@@ -175,6 +175,12 @@ input:-webkit-autofill:active {
 /* slider cards: corners 5px at 420px → 10px at 1024px, the radius of the other cards */
 --card-radius: clamp(5px, 5px + (100vw - 420px) * 5 / 604, 10px);
 
+/* menu links: the section title's size; only held back on very short screens so the whole menu fits */
+--menu-text: max(26px, min(var(--text-60), 9svh - 20px));
+
+/* menu phone and email: 18px at 1024px → 30px at 1920px */
+--menu-contact: clamp(18px, 18px + (100vw - 1024px) * 12 / 896, 30px);
+
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
    text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
 @media (max-width: 1279.98px) {
