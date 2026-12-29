@@ -19,7 +19,7 @@ const Excellence = ({ data }: Props) => {
 
   return (
     // tighter than the other sections on phones: 50px, easing to the shared spacing at md
-    <section className="bg-cream-background section-spacing max-md:py-[clamp(50px,50px+(100vw-420px)*30/348,80px)]">
+    <section className="overflow-x-clip bg-cream-background section-spacing max-md:py-[clamp(50px,50px+(100vw-420px)*30/348,80px)]">
       <div className="container flex flex-col gap-[clamp(30px,30px+(100vw-420px)*19/348,49px)] md:gap-80 lg:flex-row lg:justify-between">
         <div>
           <SectionTitle text={data.title} className="section-title max-md:[&_br]:hidden" />
@@ -36,7 +36,7 @@ const Excellence = ({ data }: Props) => {
 
         {/* below md: icon above title, the first column as wide as its text, and one line across each row;
             from md: icon beside title, with a line over each item */}
-        <ul className="grid grid-cols-[auto_1fr] gap-x-[42px] sm:grid-cols-2 md:gap-x-30">
+        <ul className="grid grid-cols-[auto_1fr] gap-x-[min(42px,100vw-283px)] sm:grid-cols-2 md:gap-x-30">
           {data.features.map((feature, i) => (
             <Fragment key={feature.title}>
               {i % 2 === 0 && (
