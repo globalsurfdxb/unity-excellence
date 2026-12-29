@@ -104,8 +104,8 @@ input:-webkit-autofill:active {
 /* 80px → 34px up to ~816px, 60px at 1440px, 80px at 1920px (steeper so mid screens stay smaller) */
 --text-80: clamp(34px, 80px - (1920px - 100vw) / 24, 80px);
 
-/* 50px → 30px up to 960px, 40px at 1440px, 50px at 1920px (steeper for mid screens) */
---text-50: clamp(30px, 50px - (1920px - 100vw) / 48, 50px);
+/* 60px → 35px at 1024px, 46.7px at 1440px, 60px at 1920px */
+--text-60: clamp(35px, 60px - (1920px - 100vw) / 36, 60px);
 
 /* 26px → 20px at 420px, 26px at 1920px */
 --text-26: clamp(20px, 20px + (100vw - 420px) * 6 / 1500, 26px);
@@ -178,8 +178,8 @@ input:-webkit-autofill:active {
     /* hero title: 32px at 420px → 42.67px at 1024px */
     --text-80: clamp(32px, 32px + (100vw - 420px) * 10.67 / 604, 42.67px);
 
-    /* section title: 28px at 420px → 31.33px at 1024px */
-    --text-50: clamp(28px, 28px + (100vw - 420px) * 3.33 / 604, 31.33px);
+    /* section title: 30px at 420px → 35px at 1024px */
+    --text-60: clamp(30px, 30px + (100vw - 420px) * 5 / 604, 35px);
 
     /* description: 14px at 420px → 16.05px at 1024px */
     --text-18: clamp(14px, 14px + (100vw - 420px) * 2.05 / 604, 16.05px);
@@ -219,7 +219,7 @@ input:-webkit-autofill:active {
   --font-neue-montreal-bold: "Neue Montreal Bold", serif;
 
   --text-80: var(--text-80);
-  --text-50: var(--text-50);
+  --text-60: var(--text-60);
   --text-26: var(--text-26);
   --text-18: var(--text-18);
   --text-16: var(--text-16);
@@ -332,7 +332,7 @@ body {
 }
 
 @utility section-title {
-  @apply text-50 leading-[1.2];
+  @apply text-60 leading-[1.2];
 }
 
 @utility text-subtitle {
