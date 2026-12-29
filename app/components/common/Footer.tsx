@@ -35,7 +35,7 @@ const Footer = ({ data }: Props) => {
       {/* on phones it is stretched rather than cropped, so the whole beam of light shows, as in the design */}
       <Image src={data.background} alt="" fill sizes="100vw" className="object-cover max-md:object-fill pointer-events-none" />
       <div className="container pointer-events-none absolute inset-x-0 top-0">
-        <Image src={data.bgShape} alt="" width={542} height={333} className="pointer-events-none ml-auto block h-auto max-w-[36%] 3xl:max-w-[60%] opacity-60" />
+        <Image src={data.bgShape} alt="" width={542} height={333} className="pointer-events-none ml-auto block h-auto max-w-[36%] max-md:-mt-[min(4.1vw,23px)] max-md:w-[min(46.15vw,255px)] max-md:max-w-none 3xl:max-w-[60%] opacity-60" />
       </div>
 
       <div className="container relative">
