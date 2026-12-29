@@ -111,6 +111,23 @@ export const excellenceData = {
   ],
 };
 
+export const testimonialsData = {
+  title: "What Our Partners Say",
+  marks: {
+    open: "/assets/icons/common/left-quote.svg",
+    close: "/assets/icons/common/right-quote.svg",
+  },
+  items: [
+    {
+      quote:
+        "Unity Excellence has brought a new level of transparency and efficiency to our community. Their proactive approach, attention to detail, and commitment to residents make a noticeable difference in everyday living.",
+      name: "Ahmed Rahman",
+      role: "Owners Association Board Member",
+      place: "Harmony Residences, Dubai",
+    },
+  ],
+};
+
 export const surveyData = {
   image: "/assets/images/home/survey/survey-left.jpg",
   imageAlt: "Community manager meeting a resident",
