@@ -6,13 +6,12 @@ import type { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { highlightsData } from "../data";
 import NavButton from "@/app/components/common/NavButton";
+import SlideCount from "@/app/components/common/SlideCount";
 import { textIn, textOut } from "@/app/components/common/textRoll";
 
 type Props = {
   data: typeof highlightsData;
 };
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // how far a finger or the mouse has to travel sideways to change the slide
 const SWIPE = 50;
@@ -340,18 +339,7 @@ const Highlights = ({ data }: Props) => {
         <div className="[grid-area:text]">
           {/* the pill stays put; only its number rolls */}
           <span className="flex h-[26px] w-fit items-center overflow-clip rounded-full bg-primary px-[10px] text-[12px] md:inline-block md:h-auto md:px-[17.5px] md:py-3 md:text-[20px] 3xl:min-w-[86px] text-white md:max-h-[38px] text-trim">
-            <span className="relative inline-block">
-              {data.slides.map((_, i) => (
-                <span
-                  key={i}
-                  aria-hidden={i !== active}
-                  className={`top-0 right-0 inline-block transition-[translate] duration-800 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none ${i === active ? "relative" : `absolute ${i < active ? "-translate-y-[250%]" : "translate-y-[250%]"}`}`}
-                >
-                  {pad(i + 1)}
-                </span>
-              ))}
-            </span>
-            /<span className="text-white/40">{pad(total)}</span>
+            <SlideCount active={active} total={total} totalClassName="text-white/40" />
           </span>
           <div className="mt-[20px] grid md:mt-20">
             {data.slides.map((slide, i) => (
