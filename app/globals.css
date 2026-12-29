@@ -177,8 +177,8 @@ input:-webkit-autofill:active {
    laptop / desktop sizes (≥1024px) are untouched. Below 420px the minimum holds. */
 @media (max-width: 1023.98px) {
   :root {
-    /* hero title: 32px at 420px → 42.67px at 1024px */
-    --text-80: clamp(32px, 32px + (100vw - 420px) * 10.67 / 604, 42.67px);
+    /* hero title: 30px at 420px → 42.67px at 1024px */
+    --text-80: clamp(30px, 30px + (100vw - 420px) * 12.67 / 604, 42.67px);
 
     /* section title: 30px at 420px → 35px at 1024px */
     --text-60: clamp(30px, 30px + (100vw - 420px) * 5 / 604, 35px);
