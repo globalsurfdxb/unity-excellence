@@ -28,7 +28,7 @@ const Hero = ({ data }: Props) => {
         data-intro="hero-shape"
         width={536}
         height={260}
-        className="absolute -bottom-[3px] right-150 h-auto max-w-[55%] sm:max-w-[45%] lg:max-w-[33%] 3xl:max-w-[50%]"
+        className="absolute -bottom-[3px] right-[5.4vw] h-auto w-[44.1vw] md:right-150 md:w-auto md:max-w-[45%] lg:max-w-[33%] 3xl:max-w-[50%]"
       />
 
       <div className="container relative flex h-full flex-col justify-end pb-[150px] lg:section-bottom-spacing">
