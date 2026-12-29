@@ -5,6 +5,7 @@ import LenisProvider from "@/app/components/providers/LenisProvider";
 export const metadata: Metadata = {
   title: "Unity Excellence",
   description: "Every community, Expertly managed",
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

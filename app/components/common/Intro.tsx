@@ -14,8 +14,10 @@ const GROW = 1.9;
 // the mark starts turned back by this much and unwinds as the pieces close in
 const TURN = -90;
 // the hand-over is two panels: a white one rises over the logo, then the hero rises after it and covers it.
-// The hero sets off this long after the white panel, so a strip of white opens between them and closes as the hero catches up
+// The hero sets off this long after the white panel, so a strip of white opens between them and closes as the hero catches up;
+// shorter on small screens, where the strip would take up too much of the height
 const WIPE_LAG = 0.255;
+const WIPE_LAG_SMALL = 0.13;
 
 gsap.registerPlugin(CustomEase);
 // a slow start, a quick middle and a long soft landing
@@ -102,6 +104,7 @@ const Intro = () => {
         .to(letters, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: (i) => letterDelays[i] }, 0.9);
 
       const panel = root.querySelector('[data-intro="panel"]');
+      const lag = window.innerWidth < 1024 ? WIPE_LAG_SMALL : WIPE_LAG;
       const heroSection = hero?.closest("section");
       // the hero rises from below the screen; the overlay is cut off at the hero's top edge so the hero shows through
       const edge = { top: 100 };
@@ -114,11 +117,11 @@ const Intro = () => {
         .set(root, { pointerEvents: "none" }, "wipe")
         .call(place, [], "wipe")
         .to(panel, { y: 0, duration: 1.45, ease: wipeEase }, "wipe")
-        .to(edge, { top: 0, duration: 1.45, ease: wipeEase, onUpdate: place }, `wipe+=${WIPE_LAG}`)
+        .to(edge, { top: 0, duration: 1.45, ease: wipeEase, onUpdate: place }, `wipe+=${lag}`)
         .set(heroSection ?? [], { clearProps: "transform" })
         // the header and the hero's contents come in as the hero nears the top
-        .addLabel("reveal", `wipe+=${WIPE_LAG + 0.8}`)
-        .call(() => setUnlocked(true), [], `wipe+=${WIPE_LAG + 1.45}`);
+        .addLabel("reveal", `wipe+=${lag + 0.8}`)
+        .call(() => setUnlocked(true), [], `wipe+=${lag + 1.45}`);
 
       // header and hero are only touched once the wipe starts, behind the still-opaque overlay:
       // styling them at mount would race hydration and trip a server/client mismatch.
@@ -130,7 +133,7 @@ const Intro = () => {
       if (headerLogo) {
         // the logo waits for the hero to settle at the top before coming down
         tl.set(headerLogo, { opacity: 0, y: -16 }, "wipe")
-          .to(headerLogo, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" }, `wipe+=${WIPE_LAG + 1.45}`);
+          .to(headerLogo, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" }, `wipe+=${lag + 1.45}`);
       }
       if (ends.length) {
         tl.set(ends, { opacity: 0, y: -30 }, "wipe")
@@ -138,10 +141,10 @@ const Intro = () => {
           .to(ends, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, "reveal+=0.7");
       }
       // the title rises line by line just after the hero sets off, so it lands with it
-      tl.call(cueIntro, [], `wipe+=${WIPE_LAG + 0.65}`);
+      tl.call(cueIntro, [], `wipe+=${lag + 0.65}`);
       if (heroButton) {
         // the button follows the title's lines up
-        const buttonAt = `wipe+=${WIPE_LAG + 1.2}`;
+        const buttonAt = `wipe+=${lag + 1.2}`;
         tl.set(heroButton, { opacity: 0, y: 50 }, "wipe")
           .to(heroButton, { y: 0, duration: 1.4, ease: "elastic.out(1.1, 0.6)", clearProps: "transform" }, buttonAt)
           .to(heroButton, { opacity: 1, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, buttonAt);

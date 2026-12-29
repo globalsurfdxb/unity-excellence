@@ -42,6 +42,33 @@ export const footerData = {
   copyright: "©2026 Unity Excellence. All Rights Reserved",
 };
 
+export const menuData = {
+  background: "/assets/images/home/services/service-bg.jpg",
+  watermark: "/assets/images/hamburger/ham-watermark-animated.svg",
+  logo: footerData.logo,
+  button: headerData.button,
+  links: [
+    { label: "About us", href: "#", children: [] },
+    {
+      label: "Services",
+      href: "#",
+      children: [
+        { label: "Association Governance & Administration", href: "#" },
+        { label: "Financial Management & Reporting", href: "#" },
+        { label: "Facilities & Maintenance Management", href: "#" },
+        { label: "Security & Safety Management", href: "#" },
+        { label: "Technology & Smart Management Solutions", href: "#" },
+        { label: "Community Experience Management", href: "#" },
+      ],
+    },
+    { label: "Portfolio", href: "#", children: [] },
+    { label: "News", href: "#", children: [] },
+    { label: "Contact us", href: "#", children: [] },
+  ],
+  contact: footerData.contact,
+  socials: footerData.socials,
+};
+
 export const notFoundData = {
   eyebrow: "Error 404",
   title: "This page has moved on",

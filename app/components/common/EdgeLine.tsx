@@ -29,13 +29,21 @@ const EdgeLine = ({ height = "h-[10px]", color = "border-primary/10", delay = 0,
     // in the footer, skip the measuring until the content starts to uncover it
     const inFooter = !!line.closest("footer");
     let frame = 0;
+    let retry = 0;
     const check = () => {
       frame = 0;
       if (inFooter && !isFooterRevealing()) return;
       const rect = line.getBoundingClientRect();
       if (rect.top > window.innerHeight * 0.9) return;
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      if (!hit || !line.parentElement?.contains(hit)) return;
+      if (!hit || !line.parentElement?.contains(hit)) {
+        // text sliding into place can pass over the line, and there may be no more scrolling to look again on
+        if (!inFooter) {
+          clearTimeout(retry);
+          retry = window.setTimeout(onScroll, 200);
+        }
+        return;
+      }
       stop();
       setDrawn(true);
     };
@@ -48,6 +56,7 @@ const EdgeLine = ({ height = "h-[10px]", color = "border-primary/10", delay = 0,
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
+      clearTimeout(retry);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -56,6 +65,7 @@ const EdgeLine = ({ height = "h-[10px]", color = "border-primary/10", delay = 0,
         window.addEventListener("scroll", onScroll, { passive: true });
       } else {
         window.removeEventListener("scroll", onScroll);
+        clearTimeout(retry);
       }
     });
     observer.observe(line);

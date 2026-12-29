@@ -104,14 +104,17 @@ input:-webkit-autofill:active {
 /* 80px → 34px up to ~816px, 60px at 1440px, 80px at 1920px (steeper so mid screens stay smaller) */
 --text-80: clamp(34px, 80px - (1920px - 100vw) / 24, 80px);
 
-/* 50px → 30px up to 960px, 40px at 1440px, 50px at 1920px (steeper for mid screens) */
---text-50: clamp(30px, 50px - (1920px - 100vw) / 48, 50px);
+/* 60px → 35px at 1024px, 46.7px at 1440px, 60px at 1920px */
+--text-60: clamp(35px, 60px - (1920px - 100vw) / 36, 60px);
 
-/* 26px → 20px at 420px, 26px at 1920px */
+/* 30px → 20px at 420px, 30px at 1920px */
+--text-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1500, 30px);
+
+/* news card titles and footer links: 26px → 20px at 420px, 26px at 1920px */
 --text-26: clamp(20px, 20px + (100vw - 420px) * 6 / 1500, 26px);
 
-/* 18px → 16px at 420px, 18px at 1920px */
---text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1500, 18px);
+/* 20px → 17px at 1024px, 20px at 1920px */
+--text-20: clamp(17px, 17px + (100vw - 1024px) * 3 / 896, 20px);
 
 /* 16px → 14px at 420px, 16px at 1920px */
 --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1500, 16px);
@@ -155,16 +158,39 @@ input:-webkit-autofill:active {
 /* 20px → 14px at 420px, 20px at 1920px */
 --space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1500, 20px);
 
-/* buttons: one height for all (text buttons, menu, slider arrows) — 50px from 3xl (1601px) up, easing down to 36px at 1024px;
-   text buttons take their side padding from --btn-px, 20px down to 12px over the same range */
---btn-size: clamp(36px, 36px + (100vw - 1024px) * 14 / 577, 50px);
---btn-px: clamp(12px, 12px + (100vw - 1024px) * 8 / 577, 20px);
+/* buttons: one height for all (text buttons, menu, slider arrows) — 60px from 3xl (1601px) up, easing down to 44px at 1024px;
+   text buttons take their side padding from --btn-px (20px down to 15px) and their text size from --btn-text (18px down to 15px) over the same range */
+--btn-size: clamp(44px, 44px + (100vw - 1024px) * 16 / 577, 60px);
+--btn-height: var(--btn-size);
+--btn-px: clamp(15px, 15px + (100vw - 1024px) * 5 / 577, 20px);
+--btn-text: clamp(15px, 15px + (100vw - 1024px) * 3 / 577, 18px);
+
+/* fluid gaps, named after their size on phones: 10 → 20px, 15 → 30px, 20 → 40px, 25 → 50px, 30 → 60px between 420px and 1280px */
+--flow-10: clamp(10px, 10px + (100vw - 420px) * 10 / 860, 20px);
+--flow-15: clamp(15px, 15px + (100vw - 420px) * 15 / 860, 30px);
+--flow-20: clamp(20px, 20px + (100vw - 420px) * 20 / 860, 40px);
+--flow-25: clamp(25px, 25px + (100vw - 420px) * 25 / 860, 50px);
+--flow-30: clamp(30px, 30px + (100vw - 420px) * 30 / 860, 60px);
+
+/* slider cards: corners 5px at 420px → 10px at 1024px, the radius of the other cards */
+--card-radius: clamp(5px, 5px + (100vw - 420px) * 5 / 604, 10px);
+
+/* menu links: the section title's size; only held back on very short screens so the whole menu fits */
+--menu-text: max(26px, min(var(--text-60), 9svh - 20px));
+
+/* menu phone and email: 18px at 1024px → 30px at 1920px */
+--menu-contact: clamp(18px, 18px + (100vw - 1024px) * 12 / 896, 30px);
+
+/* menu: sub link text, and the space around its two lines: on their outer side, on the links' side, and below everything */
+--menu-sub: var(--text-26);
+--menu-space-outer: var(--space-50);
+--menu-space-inner: var(--space-60);
+--menu-space-end: var(--space-80);
 
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
-   text-26 → 18px at 420px, 22px at 1280px; text-18 → 15px at 420px, 16.5px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
+   text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
 @media (max-width: 1279.98px) {
   --text-26: clamp(18px, 18px + (100vw - 420px) * 4 / 860, 22px);
-  --text-18: clamp(15px, 15px + (100vw - 420px) * 1.5 / 860, 16.5px);
   --space-30: clamp(16px, 16px + (100vw - 420px) * 6 / 860, 22px);
 }
 }
@@ -175,14 +201,21 @@ input:-webkit-autofill:active {
    laptop / desktop sizes (≥1024px) are untouched. Below 420px the minimum holds. */
 @media (max-width: 1023.98px) {
   :root {
-    /* hero title: 32px at 420px → 42.67px at 1024px */
-    --text-80: clamp(32px, 32px + (100vw - 420px) * 10.67 / 604, 42.67px);
+    /* hero title: 30px at 420px → 42.67px at 1024px */
+    --text-80: clamp(30px, 30px + (100vw - 420px) * 12.67 / 604, 42.67px);
 
-    /* section title: 28px at 420px → 31.33px at 1024px */
-    --text-50: clamp(28px, 28px + (100vw - 420px) * 3.33 / 604, 31.33px);
+    /* buttons at 420px → 1024px: round ones 38px → 44px; text buttons 35px → 44px high,
+       16px → 15px side padding, 11px → 15px text */
+    --btn-size: clamp(38px, 38px + (100vw - 420px) * 6 / 604, 44px);
+    --btn-height: clamp(35px, 35px + (100vw - 420px) * 9 / 604, 44px);
+    --btn-px: clamp(15px, 16px - (100vw - 420px) / 604, 16px);
+    --btn-text: clamp(11px, 11px + (100vw - 420px) * 4 / 604, 15px);
 
-    /* description: 14px at 420px → 16.05px at 1024px */
-    --text-18: clamp(14px, 14px + (100vw - 420px) * 2.05 / 604, 16.05px);
+    /* section title: 30px at 420px → 35px at 1024px */
+    --text-60: clamp(30px, 30px + (100vw - 420px) * 5 / 604, 35px);
+
+    /* description: 12px at 420px → 17px at 1024px */
+    --text-20: clamp(12px, 12px + (100vw - 420px) * 5 / 604, 17px);
 
     /* small text: 12px at 420px → 13.4px at 1024px */
     --text-14: clamp(12px, 12px + (100vw - 420px) * 1.4 / 604, 13.4px);
@@ -190,8 +223,8 @@ input:-webkit-autofill:active {
     /* 50px at 420px → 108.19px at 1024px */
     --space-150: clamp(50px, 50px + (100vw - 420px) * 58.19 / 604, 108.19px);
 
-    /* section spacing: 50px at 420px → 94.16px at 1024px */
-    --space-130: clamp(50px, 50px + (100vw - 420px) * 44.16 / 604, 94.16px);
+    /* section spacing: 60px at 420px → 94.16px at 1024px */
+    --space-130: clamp(60px, 60px + (100vw - 420px) * 34.16 / 604, 94.16px);
 
     /* 45px at 420px → 87.15px at 1024px */
     --space-120: clamp(45px, 45px + (100vw - 420px) * 42.15 / 604, 87.15px);
@@ -201,6 +234,15 @@ input:-webkit-autofill:active {
 
     /* 36px at 420px → 48.05px at 1024px */
     --space-60: clamp(36px, 36px + (100vw - 420px) * 12.05 / 604, 48.05px);
+
+    /* menu, on the same scale as the page at 420px: links 26px, sub links and contact details 15px,
+       25 / 30 / 30px around the lines; all rising to their desktop values at 1024px */
+    --menu-text: max(26px, min(26px + (100vw - 420px) * 9 / 604, 9svh - 20px));
+    --menu-sub: clamp(15px, 15px + (100vw - 420px) * 5.8 / 604, 20.8px);
+    --menu-contact: clamp(15px, 15px + (100vw - 420px) * 3 / 604, 18px);
+    --menu-space-outer: clamp(25px, 25px + (100vw - 420px) * 13.05 / 604, 38.05px);
+    --menu-space-inner: clamp(30px, 30px + (100vw - 420px) * 18.05 / 604, 48.05px);
+    --menu-space-end: clamp(30px, 30px + (100vw - 420px) * 26.1 / 604, 56.1px);
   }
 }
 
@@ -219,9 +261,10 @@ input:-webkit-autofill:active {
   --font-neue-montreal-bold: "Neue Montreal Bold", serif;
 
   --text-80: var(--text-80);
-  --text-50: var(--text-50);
+  --text-60: var(--text-60);
+  --text-30: var(--text-30);
   --text-26: var(--text-26);
-  --text-18: var(--text-18);
+  --text-20: var(--text-20);
   --text-16: var(--text-16);
   --text-14: var(--text-14);
    
@@ -278,52 +321,9 @@ body {
   .container { max-width: 900px; }
 }
  
+/* from here on the width follows the screen: 64px narrower at 1024px, easing to 150px narrower at 1900px, then it stays at 1750px */
 @media (min-width: 1024px) {
-  .container { max-width: 960px; }
-}
- 
-@media (min-width: 1100px) {
-  .container { max-width: 1050px; }
-}
- 
-@media (min-width: 1140px) {
-  .container { max-width: 1100px; }
-}
- 
-@media (min-width: 1280px) {
-  .container { max-width: 1210px; }
-}
- 
-@media (min-width: 1340px) {
-  .container { max-width: 1280px; }
-}
- 
-@media (min-width: 1440px) {
-  .container { max-width: 1390px; }
-}
- 
-@media (min-width: 1500px) {
-  .container { max-width: 1440px; }
-}
- 
-@media (min-width: 1600px) {
-  .container { max-width: 1520px; }
-}
- 
-@media (min-width: 1700px) {
-  .container { max-width: 1600px; }
-}
-
-@media screen and (min-width: 1800px) {
-  .container { max-width: 1680px; }
-}
-
-@media screen and (min-width: 1850px) {
-  .container { max-width: 1715px; }
-}
- 
-@media (min-width: 1900px) {
-  .container { max-width: 1750px; }
+  .container { max-width: min(100% - 64px - (100vw - 1024px) * 86 / 876, 1750px); }
 }
 
 
@@ -332,19 +332,28 @@ body {
 }
 
 @utility section-title {
-  @apply text-50 leading-[1.2];
+  @apply text-60 leading-[1.2];
 }
 
 @utility text-subtitle {
+  @apply text-30 leading-[1.2];
+}
+
+@utility text-subtitle-sm {
   @apply text-26 leading-[1.19230769];
 }
 
 @utility text-description {
-  @apply text-18 leading-[1.22222222];
+  @apply text-20 leading-[1.2];
 }
 
 @utility text-description-2 {
   @apply text-14 leading-[1.41666667];
+}
+
+@utility text-button {
+  font-size: var(--btn-text);
+  line-height: 1;
 }
 
 @utility text-description-3 {

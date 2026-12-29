@@ -10,7 +10,8 @@ export const heroData = {
 };
 
 export const aboutData = {
-  title: "At Unity Excellence, we create safe, thriving communities for everyone.",
+  // the no-break space keeps "for everyone." together on one line
+  title: "At Unity Excellence, we create safe, thriving communities for\u00a0everyone.",
   description:
     "We combine transparency, responsiveness, and professional expertise to manage every aspect of community living with care, ensuring residents enjoy peace of mind.",
   button: {
@@ -107,6 +108,31 @@ export const excellenceData = {
     { icon: "/assets/images/home/excellence/icons/2-animated.svg", title: "24/7 Support" },
     { icon: "/assets/images/home/excellence/icons/3-animated.svg", title: "Full Transparency" },
     { icon: "/assets/images/home/excellence/icons/4-animated.svg", title: "Community Support" },
+  ],
+};
+
+export const testimonialsData = {
+  title: "What Our Partners Say",
+  marks: {
+    open: "/assets/icons/common/left-quote.svg",
+    close: "/assets/icons/common/right-quote.svg",
+  },
+  items: [
+    {
+      quote:
+        "Unity Excellence has brought a new level of transparency and efficiency to our community. Their proactive approach, attention to detail, and commitment to residents make a noticeable difference in everyday living.",
+      name: "Ahmed Rahman",
+      role: "Owners Association Board Member",
+      place: "Harmony Residences, Dubai",
+    },
+    // the same quote again until the real second one arrives
+    {
+      quote:
+        "Unity Excellence has brought a new level of transparency and efficiency to our community. Their proactive approach, attention to detail, and commitment to residents make a noticeable difference in everyday living.",
+      name: "Ahmed Rahman",
+      role: "Owners Association Board Member",
+      place: "Harmony Residences, Dubai",
+    },
   ],
 };
 

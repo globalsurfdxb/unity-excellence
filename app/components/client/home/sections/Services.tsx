@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { servicesData } from "../data";
+import ServicesSlider from "./ServicesSlider";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import { moveUp } from "@/app/components/common/motionVariants";
 import { motion } from "motion/react";
@@ -135,11 +136,14 @@ const Services = ({ data }: Props) => {
 
   return (
     <section ref={sectionRef} className="overflow-x-clip section-spacing">
-      <div className="container">
-        <div ref={cardRef} className="relative flex flex-col overflow-hidden rounded-(--radius,10px) lg:aspect-[2] lg:flex-row 2xl:aspect-[2.15] 3xl:h-[801px]">
+      <ServicesSlider data={data} />
+
+      {/* from xl: one large card, with the services as a list beside their images */}
+      <div className="container max-xl:hidden">
+        <div ref={cardRef} className="relative flex overflow-hidden rounded-(--radius,10px) aspect-[2] 2xl:aspect-[2.15] 3xl:aspect-auto 3xl:h-[801px]">
           <Image src={data.background} alt="" fill className="object-cover" />
 
-          <div className="relative max-lg:order-2 max-lg:max-h-[400px] aspect-[4/3] overflow-hidden rounded-(--radius,10px) lg:aspect-auto lg:w-[48.84%]">
+          <div className="relative w-[48.84%] overflow-hidden rounded-(--radius,10px)">
             <div className="absolute inset-0">
               {data.services.map((service, i) => (
                 <Image
@@ -156,13 +160,13 @@ const Services = ({ data }: Props) => {
             </div>
           </div>
 
-          <div className="relative flex flex-1 flex-col justify-between gap-40 px-30 py-50 md:px-50 lg:gap-0 lg:pr-0 lg:pl-70 xl:py-70 3xl:py-100">
+          <div className="relative flex flex-1 flex-col justify-between py-70 pl-70 3xl:py-100">
             <Image
               src={data.bgShape}
               alt=""
               width={311}
               height={553}
-              className="pointer-events-none absolute right-0 top-1/2 h-[35%] lg:h-[63%] 3xl:h-[69%] w-auto -translate-y-1/2"
+              className="pointer-events-none absolute right-0 top-1/2 h-[63%] 3xl:h-[69%] w-auto -translate-y-1/2"
             />
             <div className="relative">
               <SectionTitle text={data.title} className="section-title text-white" />
@@ -205,8 +209,8 @@ const Services = ({ data }: Props) => {
                     <div
                       className={`grid transition-[grid-template-rows] duration-400 ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                     >
-                      <p className="text-description max-w-[280px] overflow-hidden text-white/70">
-                        <span className="block pt-1 xl:pt-2 3xl:pt-[11px]">{service.description}</span>
+                      <p className="text-description max-w-[15.6em] overflow-hidden text-white/70">
+                        <span className="block pt-2 3xl:pt-[11px]">{service.description}</span>
                       </p>
                     </div>
                   </li>

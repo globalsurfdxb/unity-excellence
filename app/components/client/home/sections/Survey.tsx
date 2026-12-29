@@ -18,7 +18,7 @@ const Survey = ({ data }: Props) => {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
-        className="relative isolate z-10 aspect-[960/668] overflow-hidden bg-linear-[104.56deg] from-primary from-[56.21%] to-primary-light to-[154.81%] md:aspect-auto md:rounded-r-[10px]"
+        className="relative isolate z-10 aspect-[390/260] overflow-hidden rounded-b-[5px] bg-linear-[104.56deg] from-primary from-[56.21%] to-primary-light to-[154.81%] md:aspect-auto md:rounded-l-none md:rounded-r-[10px]"
       >
         <motion.div
           variants={{ hidden: { clipPath: "inset(0% 100% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
@@ -30,14 +30,15 @@ const Survey = ({ data }: Props) => {
         </motion.div>
       </motion.div>
 
-      <div className="flex flex-col justify-center md:-ml-[15px] bg-linear-[255.44deg] from-primary from-[56.21%] to-primary-light to-[154.81%] pl-20 py-100 text-white pr-30 md:pl-100 lg:pl-120 3xl:pl-[135px]">
-        <SectionTitle text={data.title} className="hero-title" />
+      {/* reaches a little under the image, so its colour shows behind the image's round corners */}
+      <div className="flex flex-col justify-center max-md:-mt-[5px] md:-ml-[15px] bg-linear-[255.44deg] from-primary from-[56.21%] to-primary-light to-[154.81%] px-[16px] pt-[55px] pb-[50px] text-white md:py-100 md:pr-30 md:pl-100 lg:pl-120 3xl:pl-[135px]">
+        <SectionTitle text={data.title} className="hero-title max-md:[&_br]:hidden" />
         <motion.p
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           variants={moveUp(0.07)}
-          className="text-description mt-20 max-w-[40ch] text-white/70"
+          className="text-description mt-[10px] max-w-[40ch] md:mt-20 text-white/70"
         >
           {data.description}
         </motion.p>
@@ -46,7 +47,7 @@ const Survey = ({ data }: Props) => {
           whileInView="show"
           viewport={{ once: true }}
           variants={moveUp(0.15)}
-          className="mt-40"
+          className="mt-[20px] md:mt-40"
           >
           <CommonButton label={data.button.label} href={data.button.href} />
         </motion.div>
