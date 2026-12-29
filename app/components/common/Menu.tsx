@@ -248,7 +248,8 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
             <div data-menu="photo" className="absolute inset-0">
               <Image src={data.background} alt="" fill sizes="100vw" className="pointer-events-none scale-[1.01] object-fill" />
             </div>
-            <Image data-menu="watermark" src={data.watermark} alt="" width={607} height={970} className="pointer-events-none absolute top-0 right-0 h-dvh w-auto max-w-none" />
+            {/* below lg only its left part shows, in the right 30% of the panel, clear of the links */}
+            <Image data-menu="watermark" src={data.watermark} alt="" width={607} height={970} className="pointer-events-none absolute top-0 left-[70%] h-[min(150vw,100dvh+10vw)] w-auto max-w-none lg:right-0 lg:left-auto lg:h-dvh" />
 
             {/* scrolls on its own where the screen is too short for everything */}
             <div data-menu="content" data-lenis-prevent className="scrollbar-hide relative flex max-h-dvh flex-col lg:h-full overflow-x-hidden overflow-y-auto overscroll-contain px-(--menu-x,16px)">
