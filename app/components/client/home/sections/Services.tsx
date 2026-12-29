@@ -140,7 +140,7 @@ const Services = ({ data }: Props) => {
 
       {/* from xl: one large card, with the services as a list beside their images */}
       <div className="container max-xl:hidden">
-        <div ref={cardRef} className="relative flex overflow-hidden rounded-(--radius,10px) aspect-[2] 2xl:aspect-[2.15] 3xl:h-[801px]">
+        <div ref={cardRef} className="relative flex overflow-hidden rounded-(--radius,10px) aspect-[2] 2xl:aspect-[2.15] 3xl:aspect-auto 3xl:h-[801px]">
           <Image src={data.background} alt="" fill className="object-cover" />
 
           <div className="relative w-[48.84%] overflow-hidden rounded-(--radius,10px)">
