@@ -2,12 +2,11 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
-import { SplitText } from "gsap/SplitText";
+import type { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { highlightsData } from "../data";
 import NavButton from "@/app/components/common/NavButton";
-
-gsap.registerPlugin(SplitText);
+import { textIn, textOut } from "@/app/components/common/textRoll";
 
 type Props = {
   data: typeof highlightsData;
@@ -22,7 +21,7 @@ const EDGE_ROOM = 0.8;
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// text rolls in from behind its own lines: upwards going forward, downwards going back (dir 1 / -1)
+// the title rolls in from behind its own lines: upwards going forward, downwards going back (dir 1 / -1)
 const titleIn = (title: HTMLElement, dir: number) => {
   const tint = getComputedStyle(title).getPropertyValue("--primary-light").trim();
   return gsap
@@ -40,30 +39,6 @@ const titleOut = (title: HTMLElement, dir: number) =>
     .timeline()
     .to(title.querySelectorAll("[data-char]"), { yPercent: -110 * dir, duration: 0.45, ease: "power3.in", stagger: { amount: 0.12 } })
     .set(title, { autoAlpha: 0 });
-
-// split into lines only while it moves, so the text wraps freely the rest of the time
-const textLines = (text: HTMLElement, splits: SplitText[]) =>
-  [...text.children].map((el) => {
-    const split = SplitText.create(el, { type: "lines", mask: "lines" });
-    splits.push(split);
-    return split.lines;
-  });
-
-const textIn = (text: HTMLElement, dir: number, splits: SplitText[]) => {
-  const tl = gsap.timeline().set(text, { autoAlpha: 1 });
-  textLines(text, splits).forEach((lines, i) => {
-    tl.fromTo(lines, { yPercent: 110 * dir }, { yPercent: 0, duration: 0.9, ease: "power4.out", stagger: 0.08 * dir }, i * 0.12);
-  });
-  return tl;
-};
-
-const textOut = (text: HTMLElement, dir: number, splits: SplitText[]) => {
-  const tl = gsap.timeline();
-  textLines(text, splits).forEach((lines, i) => {
-    tl.to(lines, { yPercent: -110 * dir, duration: 0.4, ease: "power3.in", stagger: 0.04 * dir }, i * 0.05);
-  });
-  return tl.set(text, { autoAlpha: 0 });
-};
 
 // the next video sweeps in over the last one behind a soft slanted edge and settles from a slight zoom, while the last one drifts off.
 // the soft edge is a fixed mask on a layer wider than the picture: the layer slides in while the picture inside slides back by as much,
