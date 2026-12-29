@@ -102,7 +102,7 @@ const About = ({ data }: Props) => {
           from lg the text is absolutely positioned over the images as before */}
       <div className="container relative md:grid">
         <div className="relative md:[grid-area:1/1] md:flex md:flex-col md:justify-between">
-          <div className="flex justify-between px-80">
+          <div className="flex justify-between px-50">
             {topRow.map((image, i) => (
               <ParallaxImage key={image.src} src={image.src} alt={image.alt} offset={OFFSETS[i]} />
             ))}
@@ -115,10 +115,10 @@ const About = ({ data }: Props) => {
         </div>
 
         <div ref={textRef} className="mt-60 flex flex-col items-center text-center md:relative md:[grid-area:1/1] md:mt-0 lg:absolute lg:inset-0">
-          <motion.h2 {...reveal(shown, 0.4, TITLE_ELASTIC)} className="section-title max-w-[30ch] md:max-w-[min(30ch,calc(100%-2*(var(--space-80)+85px+30px)))] lg:max-w-[min(30ch,calc(100%-2*(var(--space-80)+100px+40px)))] xl:max-w-[min(30ch,calc(100%-2*(var(--space-80)+150px+40px)))] bg-linear-[var(--gradient-angle)] from-primary from-[21.05%] to-primary-light to-[84.98%] animate-gradient-wave bg-clip-text text-transparent">
+          <motion.h2 {...reveal(shown, 0.4, TITLE_ELASTIC)} className="section-title max-w-[18.3em] md:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+85px+30px)))] lg:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+100px+40px)))] xl:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+150px+40px)))] bg-linear-[var(--gradient-angle)] from-primary from-[21.05%] to-primary-light to-[84.98%] animate-gradient-wave bg-clip-text text-transparent">
             {data.title}
           </motion.h2>
-          <motion.p {...reveal(shown, 0.2, SMOOTH)} className="text-description mt-20 mb-40 max-w-[48ch] md:max-w-[min(48ch,calc(100%-2*(85px+30px)))] text-secondary">
+          <motion.p {...reveal(shown, 0.2, SMOOTH)} className="text-description mt-20 mb-40 max-w-[29.5em] md:max-w-[min(29.5em,calc(100%-2*(85px+30px)))] text-secondary">
             {data.description}
           </motion.p>
           <motion.div {...reveal(shown, 0, ELASTIC)}>
