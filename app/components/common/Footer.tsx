@@ -62,7 +62,7 @@ const Footer = ({ data }: Props) => {
                 <CommonButton label={data.button.label} href={data.button.href} />
               </motion.div>
             </div>
-            {/* below lg the logo sits on the right of the contact details (the row-3 logo is hidden there) */}
+            {/* between md and lg the logo sits on the right of the contact details (the row-3 logo is hidden there) */}
             <div className="mt-3 max-md:mt-(--flow-30) lg:shrink-0 max-lg:flex max-lg:items-start max-lg:justify-between max-lg:gap-20">
               <div>
                 <motion.a
@@ -92,9 +92,9 @@ const Footer = ({ data }: Props) => {
                   {data.contact.address}
                 </motion.p>
               </div>
-              <motion.div initial="hidden" animate={introShown ? "show" : "hidden"} variants={moveUpV4(0.35)} className="shrink-0 lg:hidden">
+              <motion.div initial="hidden" animate={introShown ? "show" : "hidden"} variants={moveUpV4(0.35)} className="shrink-0 max-md:hidden lg:hidden">
                 <Link href="/" aria-label="Unity Excellence home" className="inline-block">
-                  <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[90px] md:w-[110px]" />
+                  <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[110px]" />
                 </Link>
               </motion.div>
             </div>
@@ -107,9 +107,9 @@ const Footer = ({ data }: Props) => {
           {/* from lg the links sit at a set distance from the icons, which hold the right edge */}
           <div className="contents lg:flex lg:items-center lg:gap-x-[80px] min-[1900px]:gap-x-[87px]">
             {/* shares the links' row, so it rises in on the same uncover */}
-            <motion.div initial="hidden" animate={navShown ? "show" : "hidden"} variants={moveUpV4()} className="mr-auto shrink-0 max-lg:hidden">
-              <Link href="/" aria-label="Unity Excellence home" className="inline-block">
-                <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[110px] 3xl:w-[116px]" />
+            <motion.div initial="hidden" animate={navShown ? "show" : "hidden"} variants={moveUpV4()} className="mr-auto shrink-0 md:max-lg:hidden">
+              <Link href="/" aria-label="Unity Excellence home" className="inline-block max-md:block max-md:w-fit">
+                <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[110px] max-md:w-[clamp(67px,67px+(100vw-420px)*43/348,110px)] 3xl:w-[116px]" />
               </Link>
             </motion.div>
 
