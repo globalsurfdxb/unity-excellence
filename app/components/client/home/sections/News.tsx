@@ -25,11 +25,9 @@ const News = ({ data }: Props) => {
       <div className="container">
         <div className="flex items-center justify-between gap-20">
           <SectionTitle text={data.title} className="section-title" />
-          <CommonButton
-            label={data.button.label}
-            href={data.button.href}
-            variant="dark"
-          />
+          <div className="max-md:hidden">
+            <CommonButton label={data.button.label} href={data.button.href} variant="dark" />
+          </div>
         </div>
 
         <div ref={listRef} className="mt-50">
@@ -57,6 +55,11 @@ const News = ({ data }: Props) => {
               </SwiperSlide>
             ))}
           </Swiper>
+        </div>
+
+        {/* below md the button follows the cards instead of sitting beside the title */}
+        <div className="mt-[20px] md:hidden">
+          <CommonButton label={data.button.label} href={data.button.href} variant="dark" />
         </div>
       </div>
     </section>
