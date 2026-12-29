@@ -110,8 +110,8 @@ input:-webkit-autofill:active {
 /* 26px → 20px at 420px, 26px at 1920px */
 --text-26: clamp(20px, 20px + (100vw - 420px) * 6 / 1500, 26px);
 
-/* 18px → 16px at 420px, 18px at 1920px */
---text-18: clamp(16px, 16px + (100vw - 420px) * 2 / 1500, 18px);
+/* 20px → 17px at 1024px, 20px at 1920px */
+--text-20: clamp(17px, 17px + (100vw - 1024px) * 3 / 896, 20px);
 
 /* 16px → 14px at 420px, 16px at 1920px */
 --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1500, 16px);
@@ -161,10 +161,9 @@ input:-webkit-autofill:active {
 --btn-px: clamp(12px, 12px + (100vw - 1024px) * 8 / 577, 20px);
 
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
-   text-26 → 18px at 420px, 22px at 1280px; text-18 → 15px at 420px, 16.5px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
+   text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
 @media (max-width: 1279.98px) {
   --text-26: clamp(18px, 18px + (100vw - 420px) * 4 / 860, 22px);
-  --text-18: clamp(15px, 15px + (100vw - 420px) * 1.5 / 860, 16.5px);
   --space-30: clamp(16px, 16px + (100vw - 420px) * 6 / 860, 22px);
 }
 }
@@ -181,8 +180,8 @@ input:-webkit-autofill:active {
     /* section title: 30px at 420px → 35px at 1024px */
     --text-60: clamp(30px, 30px + (100vw - 420px) * 5 / 604, 35px);
 
-    /* description: 14px at 420px → 16.05px at 1024px */
-    --text-18: clamp(14px, 14px + (100vw - 420px) * 2.05 / 604, 16.05px);
+    /* description: 12px at 420px → 17px at 1024px */
+    --text-20: clamp(12px, 12px + (100vw - 420px) * 5 / 604, 17px);
 
     /* small text: 12px at 420px → 13.4px at 1024px */
     --text-14: clamp(12px, 12px + (100vw - 420px) * 1.4 / 604, 13.4px);
@@ -221,7 +220,7 @@ input:-webkit-autofill:active {
   --text-80: var(--text-80);
   --text-60: var(--text-60);
   --text-26: var(--text-26);
-  --text-18: var(--text-18);
+  --text-20: var(--text-20);
   --text-16: var(--text-16);
   --text-14: var(--text-14);
    
@@ -340,7 +339,7 @@ body {
 }
 
 @utility text-description {
-  @apply text-18 leading-[1.22222222];
+  @apply text-20 leading-[1.2];
 }
 
 @utility text-description-2 {
