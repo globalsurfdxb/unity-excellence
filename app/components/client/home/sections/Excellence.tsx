@@ -17,7 +17,8 @@ const Excellence = ({ data }: Props) => {
   const lastRowSm = count - (count % 2 || 2);
 
   return (
-    <section className="bg-cream-background section-spacing">
+    // tighter than the other sections on phones: 50px, easing to the shared spacing at md
+    <section className="bg-cream-background section-spacing max-md:py-[clamp(50px,50px+(100vw-420px)*30/348,80px)]">
       <div className="container flex flex-col lg:flex-row gap-80 lg:justify-between">
         <div>
           <SectionTitle text={data.title} className="section-title" />
