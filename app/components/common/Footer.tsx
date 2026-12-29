@@ -116,13 +116,13 @@ const Footer = ({ data }: Props) => {
             {/* links start slightly bunched and spread out to their spacing once uncovered, easing just past it before settling */}
             <nav
               ref={navRef}
-              className={`flex flex-wrap gap-y-20 max-md:mt-(--flow-25) transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
+              className={`flex flex-wrap gap-y-20 max-md:mt-(--flow-25) [--gap:min(var(--flow-25),(100vw-278px)/4)] transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 max-md:gap-x-(--gap) 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] max-md:gap-x-[calc(var(--gap)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
             >
               {data.navLinks.map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`text-subtitle-sm max-md:text-[15px] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
+                  className={`text-subtitle-sm max-md:text-[clamp(15px,15px+(100vw-420px)*4.6/348,19.6px)] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
                 >
                   {link.label}
                 </Link>
