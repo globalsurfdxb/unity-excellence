@@ -128,6 +128,7 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
     if (!open || !dialog) return;
 
     dialog.showModal();
+    dialog.querySelector('[data-menu="nav"]')?.scrollTo(0, 0);
     lenis?.stop();
 
     const align = () => {
@@ -251,8 +252,8 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
             {/* below lg only its left part shows, in the right 30% of the panel, clear of the links */}
             <Image data-menu="watermark" src={data.watermark} alt="" width={607} height={970} className="pointer-events-none absolute top-0 left-[70%] h-[min(150vw,100dvh+10vw)] w-auto max-w-none lg:right-0 lg:left-auto lg:h-dvh" />
 
-            {/* scrolls on its own where the screen is too short for everything */}
-            <div data-menu="content" data-lenis-prevent className="scrollbar-hide relative flex max-h-dvh flex-col lg:h-full overflow-x-hidden overflow-y-auto overscroll-contain px-(--menu-x,16px)">
+            {/* where the screen is too short for everything, only the links scroll below lg, between the two lines; from lg all of it does */}
+            <div data-menu="content" data-lenis-prevent className="scrollbar-hide relative flex max-h-dvh flex-col overflow-hidden overscroll-contain max-lg:touch-pinch-zoom lg:h-full lg:overflow-y-auto px-(--menu-x,16px)">
               {/* same layout and spacing as the header at the top of the page, so the close button lands on the hamburger */}
               <div className="flex shrink-0 items-center justify-between pt-[43px] md:grid md:grid-cols-3 md:pt-50">
                 <button
@@ -302,9 +303,14 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
 
               <Space size="var(--menu-space-outer)" />
               <div data-menu="line" aria-hidden="true" className={LINE} />
-              <Space size="var(--menu-space-inner)" />
+              <Space size="var(--menu-space-inner)" className="max-lg:hidden" />
 
-              <nav aria-label="Main" className="shrink-0">
+              {/* below lg the space around the links is part of what scrolls, so they run up to the lines, fading out just before them */}
+              <nav
+                data-menu="nav"
+                aria-label="Main"
+                className="scrollbar-hide max-lg:min-h-0 max-lg:touch-pan-y max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:py-(--menu-space-inner) max-lg:mask-[linear-gradient(transparent,#000_20px,#000_calc(100%-20px),transparent)] lg:shrink-0"
+              >
                 {/* 0.4em is 24px at the full 60px text; below lg a set 15px */}
                 <ul className="relative flex flex-col gap-[0.4em] max-lg:gap-[15px] text-(length:--menu-text) leading-[1.2]">
                   {data.links.map((link, i) => {
@@ -380,7 +386,7 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
                 </ul>
               </nav>
 
-              <Space size="var(--menu-space-inner)" className="grow" />
+              <Space size="var(--menu-space-inner)" className="grow max-lg:hidden" />
               <div data-menu="line" aria-hidden="true" className={LINE} />
               <Space size="var(--menu-space-outer)" />
 
