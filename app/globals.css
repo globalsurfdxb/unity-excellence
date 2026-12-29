@@ -192,8 +192,8 @@ input:-webkit-autofill:active {
     /* 50px at 420px → 108.19px at 1024px */
     --space-150: clamp(50px, 50px + (100vw - 420px) * 58.19 / 604, 108.19px);
 
-    /* section spacing: 50px at 420px → 94.16px at 1024px */
-    --space-130: clamp(50px, 50px + (100vw - 420px) * 44.16 / 604, 94.16px);
+    /* section spacing: 60px at 420px → 94.16px at 1024px */
+    --space-130: clamp(60px, 60px + (100vw - 420px) * 34.16 / 604, 94.16px);
 
     /* 45px at 420px → 87.15px at 1024px */
     --space-120: clamp(45px, 45px + (100vw - 420px) * 42.15 / 604, 87.15px);
