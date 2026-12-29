@@ -105,7 +105,7 @@ const Highlights = ({ data }: Props) => {
   }, [active, inView]);
 
   return (
-    <section ref={sectionRef} className="relative h-[70svh] lg:h-[88.5svh] min-[1900px]:h-[878px] overflow-hidden">
+    <section ref={sectionRef} className="relative md:h-[70svh] lg:h-[88.5svh] min-[1900px]:h-[878px] overflow-hidden">
       {data.slides.map((slide, i) => (
         <div key={i} className={`absolute inset-0 transition-opacity duration-600 ${i === active ? "opacity-100" : "opacity-0"}`}>
           {/* loaded with the page, unlike the video, so the section never shows empty; the video covers it once it has a frame */}
@@ -127,8 +127,20 @@ const Highlights = ({ data }: Props) => {
       ))}
       <div className="absolute inset-0 bg-black/50" />
 
-      <div className="container relative flex h-full flex-col justify-center">
-        <div className="flex gap-2">
+      <div className="container relative flex h-full flex-col justify-center max-md:py-[100px]">
+        {/* below md the title sits above the arrows, outside the slider: all of them share one spot and fade over each other.
+            the active one is on top and visible at once, as its entrance only plays when nothing covers it */}
+        <div className="mb-[70px] grid md:hidden">
+          {data.slides.map((slide, i) => (
+            <div
+              key={i}
+              className={`[grid-area:1/1] duration-300 ${i === active ? "relative z-1 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
+            >
+              <SectionTitle text={slide.title} play={i === active} className="hero-title text-white max-[389.98px]:text-[7.7vw]" />
+            </div>
+          ))}
+        </div>
+        <div className="flex gap-[10px] md:gap-2">
           <NavButton
             direction="prev"
             onClick={() => swiper?.slidePrev()}
@@ -140,7 +152,7 @@ const Highlights = ({ data }: Props) => {
             disabled={active === total - 1}
           />
         </div>
-        <div className="mt-60 h-px bg-white/25">
+        <div className="mt-[24px] h-px bg-white/25 md:mt-60">
           <div
             ref={bar}
             className="h-full origin-left bg-white"
@@ -154,7 +166,7 @@ const Highlights = ({ data }: Props) => {
           fadeEffect={{ crossFade: true }}
           onSwiper={setSwiper}
           onRealIndexChange={(s) => setActive(s.realIndex)}
-          className="mt-60 w-full"
+          className="mt-[24px] w-full md:mt-60"
         >
           {data.slides.map((slide, i) => (
             <SwiperSlide key={i}>
@@ -163,7 +175,7 @@ const Highlights = ({ data }: Props) => {
                 <SectionTitle
                   text={slide.title}
                   play={i === active}
-                  className="section-title text-white"
+                  className="section-title text-white max-md:hidden"
                 />
                 <div>
                   <motion.span
@@ -171,7 +183,7 @@ const Highlights = ({ data }: Props) => {
                     whileInView="show"
                     viewport={{ once: true }}
                     variants={moveUp(0.1)}
-                    className="inline-block rounded-full bg-primary px-3 py-2 text-[13px] md:px-[17.5px] md:py-3 md:text-[20px] 3xl:min-w-[86px] text-white max-h-[38px] text-trim"
+                    className="flex h-[26px] w-fit items-center rounded-full bg-primary px-[10px] text-[12px] md:inline-block md:h-auto md:px-[17.5px] md:py-3 md:text-[20px] 3xl:min-w-[86px] text-white md:max-h-[38px] text-trim"
                   >
                     {pad(i + 1)}/
                     <span className="text-white/40">{pad(total)}</span>
@@ -181,7 +193,7 @@ const Highlights = ({ data }: Props) => {
                     whileInView="show"
                     viewport={{ once: true }}
                     variants={moveUp(0.2)}
-                    className="text-subtitle mt-20 max-w-[22ch] text-white"
+                    className="text-subtitle mt-[20px] max-w-[13.5em] md:mt-20 text-white"
                   >
                     {slide.subtitle}
                   </motion.h3>
@@ -190,7 +202,7 @@ const Highlights = ({ data }: Props) => {
                     whileInView="show"
                     viewport={{ once: true }}
                     variants={moveUp(0.3)}
-                    className="text-description mt-20 max-w-[35ch] text-white/70"
+                    className="text-description mt-[10px] max-w-[27.6em] md:mt-20 md:max-w-[23.5em] text-white/70"
                   >
                     {slide.description}
                   </motion.p>
