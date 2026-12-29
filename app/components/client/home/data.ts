@@ -10,7 +10,8 @@ export const heroData = {
 };
 
 export const aboutData = {
-  title: "At Unity Excellence, we create safe, thriving communities for everyone.",
+  // the no-break space keeps "for everyone." together on one line
+  title: "At Unity Excellence, we create safe, thriving communities for\u00a0everyone.",
   description:
     "We combine transparency, responsiveness, and professional expertise to manage every aspect of community living with care, ensuring residents enjoy peace of mind.",
   button: {
