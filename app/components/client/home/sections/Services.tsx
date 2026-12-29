@@ -209,8 +209,8 @@ const Services = ({ data }: Props) => {
                     <div
                       className={`grid transition-[grid-template-rows] duration-400 ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                     >
-                      <p className="text-description max-w-[280px] overflow-hidden text-white/70">
-                        <span className="block pt-1 xl:pt-2 3xl:pt-[11px]">{service.description}</span>
+                      <p className="text-description max-w-[15.6em] overflow-hidden text-white/70">
+                        <span className="block pt-2 3xl:pt-[11px]">{service.description}</span>
                       </p>
                     </div>
                   </li>
