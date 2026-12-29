@@ -36,7 +36,7 @@ const Header = ({ data }: Props) => {
     <>
       {/* faded out while the menu is open: the menu has its own bar, and this one would show through the dimmed page beside it */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,padding,box-shadow,opacity] [transition-duration:800ms,800ms,800ms,800ms,300ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${hidden ? "-translate-y-[calc(100%+20px)]" : "translate-y-0"} ${scrolled ? "py-20" : "pt-[15px] md:pt-50"} ${solid ? "bg-white shadow-[0_4px_20px_rgba(21,38,99,0.06)]" : ""} ${menuOpen ? "opacity-0" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,padding,box-shadow,opacity] [transition-duration:800ms,800ms,800ms,800ms,300ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${hidden ? "-translate-y-[calc(100%+20px)]" : "translate-y-0"} ${scrolled ? "py-20" : "pt-[43px] md:pt-50"} ${solid ? "bg-white shadow-[0_4px_20px_rgba(21,38,99,0.06)]" : ""} ${menuOpen ? "opacity-0" : ""}`}
       >
         {/* below md: logo left, hamburger right, no button */}
         <div ref={containerRef} className="container flex items-center justify-between md:grid md:grid-cols-3">
