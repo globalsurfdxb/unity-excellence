@@ -299,13 +299,13 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
                 </div>
               </div>
 
-              <Space size="var(--space-50)" />
+              <Space size="var(--menu-space-outer)" />
               <div data-menu="line" aria-hidden="true" className={LINE} />
-              <Space size="var(--space-60)" />
+              <Space size="var(--menu-space-inner)" />
 
               <nav aria-label="Main" className="shrink-0">
-                {/* 0.4em is 24px at the full 60px text */}
-                <ul className="relative flex flex-col gap-[0.4em] text-(length:--menu-text) leading-[1.2]">
+                {/* 0.4em is 24px at the full 60px text; below lg a set 15px */}
+                <ul className="relative flex flex-col gap-[0.4em] max-lg:gap-[15px] text-(length:--menu-text) leading-[1.2]">
                   {data.links.map((link, i) => {
                     const isActive = i === active;
                     const hasChildren = link.children.length > 0;
@@ -346,18 +346,18 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
                           >
                             <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-px origin-top bg-linear-to-b from-white/0 via-white/20 to-white/0 transition-[scale] duration-800 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none max-lg:hidden ${isActive ? "delay-200" : "scale-y-0"}`} />
                             {/* the height is six lines with 30px between them; the gaps close up only where the menu is too short for that */}
-                            <ul className="flex flex-col gap-30 overflow-hidden lg:h-full lg:max-h-[calc(var(--text-26)*7.2+var(--space-30)*5)] lg:justify-between lg:gap-0">
+                            <ul className="flex flex-col gap-30 max-lg:gap-[15px] overflow-hidden lg:h-full lg:max-h-[calc(var(--text-26)*7.2+var(--space-30)*5)] lg:justify-between lg:gap-0">
                               {link.children.map((child, j) => (
                                 <li
                                   key={child.label}
-                                  className="first:max-lg:pt-20 last:max-lg:pb-2"
+                                  className="first:max-lg:pt-[15px] last:max-lg:pb-[5px]"
                                 >
                                   <Link
                                     href={child.href}
                                     onPointerEnter={() => setActiveSub(j)}
                                     onFocus={() => setActiveSub(j)}
                                     onClick={onClose}
-                                    className={`text-subtitle-sm block w-fit transition-colors duration-400 lg:whitespace-nowrap ${j === activeSub ? "text-white" : "text-white/20 max-lg:text-white/60"}`}
+                                    className={`text-subtitle-sm max-lg:text-(length:--menu-sub) block w-fit transition-colors duration-400 lg:whitespace-nowrap ${j === activeSub ? "text-white" : "text-white/20 max-lg:text-white/60"}`}
                                   >
                                     <span className={MASK}>
                                       <span
@@ -379,14 +379,14 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
                 </ul>
               </nav>
 
-              <Space size="var(--space-60)" className="grow" />
+              <Space size="var(--menu-space-inner)" className="grow" />
               <div data-menu="line" aria-hidden="true" className={LINE} />
-              <Space size="var(--space-50)" />
+              <Space size="var(--menu-space-outer)" />
 
               <div
                 className="flex shrink-0 flex-wrap items-center justify-between gap-20"
               >
-                <div className="flex flex-col items-start gap-x-30 gap-y-[10px] text-(length:--menu-contact) leading-[1.2] sm:flex-row sm:items-center">
+                <div className="flex flex-col items-start gap-x-30 gap-y-[8px] text-(length:--menu-contact) leading-[1.2] sm:flex-row sm:items-center">
                   <a href={`tel:${data.contact.phone.replace(/\s/g, "")}`} className="whitespace-nowrap">
                     <span className={MASK}>
                       <span data-menu="rise" className="block">{data.contact.phone}</span>
@@ -405,7 +405,7 @@ const Menu = ({ data, open, onClose, alignRef }: Props) => {
                   ))}
                 </div>
               </div>
-              <Space size="var(--space-80)" />
+              <Space size="var(--menu-space-end)" />
             </div>
           </div>
         </div>
