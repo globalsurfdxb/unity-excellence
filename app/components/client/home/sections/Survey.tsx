@@ -38,7 +38,7 @@ const Survey = ({ data }: Props) => {
           whileInView="show"
           viewport={{ once: true }}
           variants={moveUp(0.07)}
-          className="text-description mt-20 max-w-[40ch] text-white/70"
+          className="text-description mt-[10px] max-w-[40ch] md:mt-20 text-white/70"
         >
           {data.description}
         </motion.p>
@@ -47,7 +47,7 @@ const Survey = ({ data }: Props) => {
           whileInView="show"
           viewport={{ once: true }}
           variants={moveUp(0.15)}
-          className="mt-40"
+          className="mt-[20px] md:mt-40"
           >
           <CommonButton label={data.button.label} href={data.button.href} />
         </motion.div>
