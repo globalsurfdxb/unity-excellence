@@ -117,7 +117,7 @@ const Footer = ({ data }: Props) => {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-subtitle max-md:text-[15px] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
+                className={`text-subtitle-sm max-md:text-[15px] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
               >
                 {link.label}
               </Link>

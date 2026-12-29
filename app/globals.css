@@ -107,7 +107,10 @@ input:-webkit-autofill:active {
 /* 60px → 35px at 1024px, 46.7px at 1440px, 60px at 1920px */
 --text-60: clamp(35px, 60px - (1920px - 100vw) / 36, 60px);
 
-/* 26px → 20px at 420px, 26px at 1920px */
+/* 30px → 20px at 420px, 30px at 1920px */
+--text-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1500, 30px);
+
+/* news card titles and footer links: 26px → 20px at 420px, 26px at 1920px */
 --text-26: clamp(20px, 20px + (100vw - 420px) * 6 / 1500, 26px);
 
 /* 20px → 17px at 1024px, 20px at 1920px */
@@ -219,6 +222,7 @@ input:-webkit-autofill:active {
 
   --text-80: var(--text-80);
   --text-60: var(--text-60);
+  --text-30: var(--text-30);
   --text-26: var(--text-26);
   --text-20: var(--text-20);
   --text-16: var(--text-16);
@@ -335,6 +339,10 @@ body {
 }
 
 @utility text-subtitle {
+  @apply text-30 leading-[1.2];
+}
+
+@utility text-subtitle-sm {
   @apply text-26 leading-[1.19230769];
 }
 
