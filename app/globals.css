@@ -172,6 +172,9 @@ input:-webkit-autofill:active {
 --flow-25: clamp(25px, 25px + (100vw - 420px) * 25 / 860, 50px);
 --flow-30: clamp(30px, 30px + (100vw - 420px) * 30 / 860, 60px);
 
+/* slider cards: corners 5px at 420px → 10px at 1024px, the radius of the other cards */
+--card-radius: clamp(5px, 5px + (100vw - 420px) * 5 / 604, 10px);
+
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
    text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
 @media (max-width: 1279.98px) {
