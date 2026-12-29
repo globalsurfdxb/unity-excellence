@@ -182,6 +182,13 @@ input:-webkit-autofill:active {
     /* hero title: 30px at 420px → 42.67px at 1024px */
     --text-80: clamp(30px, 30px + (100vw - 420px) * 12.67 / 604, 42.67px);
 
+    /* buttons at 420px → 1024px: round ones 38px → 44px; text buttons 35px → 44px high,
+       16px → 15px side padding, 11px → 15px text */
+    --btn-size: clamp(38px, 38px + (100vw - 420px) * 6 / 604, 44px);
+    --btn-height: clamp(35px, 35px + (100vw - 420px) * 9 / 604, 44px);
+    --btn-px: clamp(15px, 16px - (100vw - 420px) / 604, 16px);
+    --btn-text: clamp(11px, 11px + (100vw - 420px) * 4 / 604, 15px);
+
     /* section title: 30px at 420px → 35px at 1024px */
     --text-60: clamp(30px, 30px + (100vw - 420px) * 5 / 604, 35px);
 
