@@ -1,20 +1,98 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import type { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { testimonialsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import SlideCount from "@/app/components/common/SlideCount";
+import { textIn, textOut } from "@/app/components/common/textRoll";
 
 type Props = {
   data: typeof testimonialsData;
 };
 
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const Testimonials = ({ data }: Props) => {
   const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const quotes = useRef<(HTMLQuoteElement | null)[]>([]);
+  const authors = useRef<(HTMLDivElement | null)[]>([]);
+  // the slide on screen, and which way the next change goes
+  const shown = useRef(0);
+  const direction = useRef(1);
+  const entered = useRef(false);
+  const change = useRef<gsap.core.Timeline | null>(null);
   const total = data.items.length;
 
-  const next = () => setActive((i) => (i + 1) % total);
+  const step = (dir: 1 | -1) => {
+    if (total < 2) return;
+    direction.current = dir;
+    setActive((i) => (i + dir + total) % total);
+  };
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: "0px 0px -25% 0px" });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  // first entrance
+  useEffect(() => {
+    if (!inView || entered.current) return;
+    entered.current = true;
+    const [quote, author] = [quotes.current[shown.current], authors.current[shown.current]];
+    if (!quote || !author) return;
+    if (reducedMotion()) {
+      gsap.set([quote, author], { autoAlpha: 1 });
+      return;
+    }
+    const splits: SplitText[] = [];
+    change.current = gsap
+      .timeline({ onComplete: () => splits.forEach((split) => split.revert()) })
+      .add(textIn(quote, 1, splits), 0.3)
+      .add(textIn(author, 1, splits), 0.7);
+  }, [inView]);
+
+  // slide change
+  useLayoutEffect(() => {
+    const from = shown.current;
+    if (from === active) return;
+    shown.current = active;
+    entered.current = true;
+    // an entrance or a change still running jumps to its end first
+    change.current?.progress(1);
+
+    const [oldQuote, newQuote] = [quotes.current[from], quotes.current[active]];
+    const [oldAuthor, newAuthor] = [authors.current[from], authors.current[active]];
+    if (!oldQuote || !newQuote || !oldAuthor || !newAuthor) return;
+    if (reducedMotion()) {
+      gsap.set([oldQuote, oldAuthor], { autoAlpha: 0 });
+      gsap.set([newQuote, newAuthor], { autoAlpha: 1 });
+      return;
+    }
+
+    const dir = direction.current;
+    const splits: SplitText[] = [];
+    change.current = gsap
+      .timeline({ onComplete: () => splits.forEach((split) => split.revert()) })
+      .add(textOut(oldQuote, dir, splits), 0)
+      .add(textOut(oldAuthor, dir, splits), 0.1)
+      .add(textIn(newQuote, dir, splits), 0.5)
+      .add(textIn(newAuthor, dir, splits), 0.7);
+  }, [active]);
+
+  useEffect(
+    () => () => {
+      change.current?.kill();
+    },
+    [],
+  );
 
   return (
     <section
@@ -25,6 +103,7 @@ const Testimonials = ({ data }: Props) => {
 
         {/* below lg: line and counter, the text, and the closing mark behind its end; from lg a mark stands on either side of the text */}
         <div
+          ref={contentRef}
           className="relative mt-[20px] grid grid-cols-[1fr_auto] [grid-template-areas:'line_count'_'quote_quote'_'author_author'] md:mt-50 lg:grid-cols-[23.66%_auto_1fr] lg:[grid-template-areas:'open_count_line'_'open_._quote'_'open_._author']"
         >
           <div className="w-[44%] self-start [grid-area:open] max-lg:hidden">
@@ -42,7 +121,7 @@ const Testimonials = ({ data }: Props) => {
           <button
             type="button"
             aria-label={`Next quote, showing ${active + 1} of ${total}`}
-            onClick={next}
+            onClick={() => step(1)}
             className="flex h-[26px] w-[4.16em] cursor-pointer items-center justify-center overflow-clip rounded-full bg-primary text-[12px] leading-none text-white [grid-area:count] md:h-[34px] md:text-[15px] lg:mt-30 lg:ml-40 lg:h-[clamp(36px,36px+(100vw-1024px)*6/896,42px)] lg:text-[clamp(15px,15px+(100vw-1024px)*3/896,18px)]"
           >
             <span className="whitespace-nowrap">
@@ -60,8 +139,10 @@ const Testimonials = ({ data }: Props) => {
             {data.items.map((item, i) => (
               <blockquote
                 key={i}
-                aria-hidden={i !== active}
-                className={`${i === active ? "" : "invisible"} max-w-[28.2em] text-[20px] leading-[1.2] text-black [grid-area:1/1] lg:text-[clamp(20px,20px+(100vw-1024px)*10/896,30px)] lg:leading-[1.33333]`}
+                ref={(el) => {
+                  quotes.current[i] = el;
+                }}
+                className="invisible max-w-[28.2em] text-[20px] leading-[1.2] text-black [grid-area:1/1] lg:text-[clamp(20px,20px+(100vw-1024px)*10/896,30px)] lg:leading-[1.33333]"
               >
                 <p>{item.quote}</p>
               </blockquote>
@@ -75,8 +156,10 @@ const Testimonials = ({ data }: Props) => {
             {data.items.map((item, i) => (
               <div
                 key={i}
-                aria-hidden={i !== active}
-                className={`${i === active ? "" : "invisible"} [grid-area:1/1]`}
+                ref={(el) => {
+                  authors.current[i] = el;
+                }}
+                className="invisible [grid-area:1/1]"
               >
                 <p className="text-[clamp(15px,15px+(100vw-420px)*5/348,20px)] leading-[1.2] text-black lg:text-subtitle-sm">{item.name}</p>
                 <p className="mt-[5px] text-balance lg:mt-[10px] leading-[1.22222] text-secondary">
