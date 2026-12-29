@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import type { SplitText } from "gsap/SplitText";
 import Image from "next/image";
@@ -8,13 +8,12 @@ import { highlightsData } from "../data";
 import NavButton from "@/app/components/common/NavButton";
 import SlideCount from "@/app/components/common/SlideCount";
 import { textIn, textOut } from "@/app/components/common/textRoll";
+import { useSwipe } from "@/app/components/common/useSwipe";
 
 type Props = {
   data: typeof highlightsData;
 };
 
-// how far a finger or the mouse has to travel sideways to change the slide
-const SWIPE = 50;
 // extra width of the sweeping layer that holds its soft edge, as a share of the picture's width
 const EDGE_ROOM = 0.8;
 
@@ -77,7 +76,6 @@ const Highlights = ({ data }: Props) => {
   const entered = useRef({ title: false, text: false });
   const entrances = useRef<gsap.core.Timeline[]>([]);
   const change = useRef<gsap.core.Timeline | null>(null);
-  const swipe = useRef<{ x: number; y: number } | null>(null);
   const total = data.slides.length;
 
   const go = (index: number, dir: number) => {
@@ -238,27 +236,12 @@ const Highlights = ({ data }: Props) => {
     return () => cancelAnimationFrame(frame);
   }, [active, inView]);
 
-  const onPointerDown = (e: PointerEvent) => {
-    swipe.current = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;
-  };
-  const onPointerUp = (e: PointerEvent) => {
-    if (!swipe.current) return;
-    const dx = e.clientX - swipe.current.x;
-    const dy = e.clientY - swipe.current.y;
-    swipe.current = null;
-    if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy)) return;
-    const dir = dx < 0 ? 1 : -1;
-    go(active + dir, dir);
-  };
+  const swipe = useSwipe((dir) => go(active + dir, dir));
 
   return (
     <section
       ref={sectionRef}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onPointerCancel={() => {
-        swipe.current = null;
-      }}
+      {...swipe}
       className="relative touch-pan-y select-none overflow-hidden md:h-[70svh] lg:h-[88.5svh] min-[1900px]:h-[878px]"
     >
       <div className="absolute inset-0 isolate">
