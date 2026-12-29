@@ -152,7 +152,7 @@ const About = ({ data }: Props) => {
           <motion.h2 {...reveal(shown, 0.4, TITLE_ELASTIC)} className="section-title max-md:text-[clamp(26px,26px+(100vw-420px)*7/348,33px)] max-w-[18.3em] md:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+85px+30px)))] lg:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+100px+40px)))] xl:max-w-[min(18.3em,calc(100%-2*(var(--space-50)+150px+40px)))] bg-linear-[var(--gradient-angle)] from-primary from-[21.05%] to-primary-light to-[84.98%] animate-gradient-wave bg-clip-text text-transparent">
             {data.title}
           </motion.h2>
-          <motion.p {...reveal(shown, 0.2, SMOOTH)} className="text-description mt-20 mb-40 max-w-[29.5em] md:max-w-[min(29.5em,calc(100%-2*(85px+30px)))] text-secondary">
+          <motion.p {...reveal(shown, 0.2, SMOOTH)} className="text-description mt-[10px] mb-[20px] max-w-[27.6em] md:mt-20 md:mb-40 md:max-w-[min(29.5em,calc(100%-2*(85px+30px)))] text-secondary">
             {data.description}
           </motion.p>
           <motion.div {...reveal(shown, 0, ELASTIC)}>
