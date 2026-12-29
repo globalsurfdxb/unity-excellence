@@ -158,10 +158,12 @@ input:-webkit-autofill:active {
 /* 20px → 14px at 420px, 20px at 1920px */
 --space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1500, 20px);
 
-/* buttons: one height for all (text buttons, menu, slider arrows) — 50px from 3xl (1601px) up, easing down to 36px at 1024px;
-   text buttons take their side padding from --btn-px, 20px down to 12px over the same range */
---btn-size: clamp(36px, 36px + (100vw - 1024px) * 14 / 577, 50px);
---btn-px: clamp(12px, 12px + (100vw - 1024px) * 8 / 577, 20px);
+/* buttons: one height for all (text buttons, menu, slider arrows) — 60px from 3xl (1601px) up, easing down to 44px at 1024px;
+   text buttons take their side padding from --btn-px (20px down to 15px) and their text size from --btn-text (18px down to 15px) over the same range */
+--btn-size: clamp(44px, 44px + (100vw - 1024px) * 16 / 577, 60px);
+--btn-height: var(--btn-size);
+--btn-px: clamp(15px, 15px + (100vw - 1024px) * 5 / 577, 20px);
+--btn-text: clamp(15px, 15px + (100vw - 1024px) * 3 / 577, 18px);
 
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
    text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
@@ -352,6 +354,11 @@ body {
 
 @utility text-description-2 {
   @apply text-14 leading-[1.41666667];
+}
+
+@utility text-button {
+  font-size: var(--btn-text);
+  line-height: 1;
 }
 
 @utility text-description-3 {
