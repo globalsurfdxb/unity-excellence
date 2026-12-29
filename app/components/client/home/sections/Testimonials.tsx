@@ -9,6 +9,7 @@ import { testimonialsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
 import SlideCount from "@/app/components/common/SlideCount";
 import { textIn, textOut } from "@/app/components/common/textRoll";
+import { useSwipe } from "@/app/components/common/useSwipe";
 
 type Props = {
   data: typeof testimonialsData;
@@ -55,6 +56,7 @@ const Testimonials = ({ data }: Props) => {
     direction.current = dir;
     setActive((i) => (i + dir + total) % total);
   };
+  const swipe = useSwipe(step);
 
   useEffect(() => {
     const content = contentRef.current;
@@ -150,7 +152,8 @@ const Testimonials = ({ data }: Props) => {
 
   return (
     <section
-      className="section-spacing"
+      {...swipe}
+      className="section-spacing touch-pan-y select-none"
     >
       <div className="container">
         <SectionTitle text={data.title} className="section-title" />
