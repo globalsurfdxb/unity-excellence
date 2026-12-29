@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import { excellenceData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
@@ -13,8 +14,8 @@ type Props = {
 
 const Excellence = ({ data }: Props) => {
   const count = data.features.length;
-  // index where the bottom row starts: just the last item in one column, the last one or two from sm's two columns
-  const lastRowSm = count - (count % 2 || 2);
+  // index where the bottom row starts: its last one or two items
+  const lastRow = count - (count % 2 || 2);
 
   return (
     // tighter than the other sections on phones: 50px, easing to the shared spacing at md
@@ -33,27 +34,36 @@ const Excellence = ({ data }: Props) => {
           </motion.p>
         </div>
 
-        <ul className="grid gap-x-30 sm:grid-cols-2">
+        {/* below md: icon above title, the first column as wide as its text, and one line across each row;
+            from md: icon beside title, with a line over each item */}
+        <ul className="grid grid-cols-[auto_1fr] gap-x-[42px] sm:grid-cols-2 md:gap-x-30">
           {data.features.map((feature, i) => (
-            <li key={feature.title} className="min-[1900px]:min-w-[408px]">
-              <EdgeLine delay={i * 0.12} />
-              {/* the bottom row needs no space under it, the section padding takes over */}
-              <div className={`flex items-center gap-20 pt-30 sm:pr-30 md:gap-30 lg:pr-50 ${i === count - 1 ? "" : i >= lastRowSm ? "pb-30 sm:pb-0" : "pb-30 md:pb-60"}`}>
-                {/* icon and title close in on each other: icon from the left, title from the right */}
-                <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={moveRight(i * 0.12, 20)} className="flex-shrink-0">
-                  <Image
-                    src={feature.icon}
-                    alt=""
-                    width={50}
-                    height={50}
-                    className="h-[36px] w-auto pointer-events-none md:h-[42px] lg:h-[50px]"
-                  />
-                </motion.div>
-                <motion.span initial="hidden" whileInView="show" viewport={{ once: true }} variants={moveLeft(i * 0.12, 20)} className="text-subtitle">
-                  {feature.title}
-                </motion.span>
-              </div>
-            </li>
+            <Fragment key={feature.title}>
+              {i % 2 === 0 && (
+                <li role="presentation" className={`col-span-2 md:hidden ${i === 0 ? "" : "mt-[25px]"}`}>
+                  <EdgeLine height="h-[8.77px]" delay={i * 0.12} />
+                </li>
+              )}
+              <li className="min-[1900px]:min-w-[408px]">
+                <EdgeLine delay={i * 0.12} className="max-md:hidden" />
+                {/* the bottom row needs no space under it, the section padding takes over */}
+                <div className={`flex flex-col items-start gap-[15px] pt-[5px] md:flex-row md:items-center md:gap-30 md:pt-30 md:pr-30 lg:pr-20 ${i >= lastRow ? "" : "md:pb-60"}`}>
+                  {/* icon and title close in on each other: icon from the left, title from the right */}
+                  <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={moveRight(i * 0.12, 20)} className="flex-shrink-0">
+                    <Image
+                      src={feature.icon}
+                      alt=""
+                      width={50}
+                      height={50}
+                      className="h-[30px] w-auto pointer-events-none md:h-[42px] lg:h-[50px]"
+                    />
+                  </motion.div>
+                  <motion.span initial="hidden" whileInView="show" viewport={{ once: true }} variants={moveLeft(i * 0.12, 20)} className="text-[clamp(15px,15px+(100vw-420px)*7/348,22px)] leading-[1.2] md:text-subtitle">
+                    {feature.title}
+                  </motion.span>
+                </div>
+              </li>
+            </Fragment>
           ))}
         </ul>
       </div>
