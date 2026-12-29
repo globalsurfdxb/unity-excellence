@@ -20,14 +20,15 @@ const NewsCard = ({ image, title, category, date, href }: Props) => {
 
       <div className="relative isolate flex min-h-[142px] flex-1 md:min-h-[200px] lg:min-h-[240px] flex-col justify-between gap-[40px] overflow-hidden rounded-t-(--card-radius) bg-cream-background p-[20px] md:gap-40 md:p-30 3xl:min-h-[300px]">
         {/* navy fills drop from the top and rise from the bottom at once; each covers a little past the middle,
-            so their curved edges meet and overlap, flattening as they land */}
+            so their curved edges meet and overlap, flattening as they land.
+            they wait 2px beyond the edge, or rounding to whole pixels can leave a sliver showing */}
         <span
           aria-hidden
-          className="absolute -inset-x-[15%] top-0 -z-10 h-[65%] -translate-y-full rounded-[0_0_50%_50%/0_0_60%_60%] bg-primary transition-[translate,border-radius] duration-300 ease-linear group-hover:translate-y-0 group-hover:rounded-none"
+          className="absolute -inset-x-[15%] top-0 -z-10 h-[65%] -translate-y-[calc(100%+2px)] rounded-[0_0_50%_50%/0_0_60%_60%] bg-primary transition-[translate,border-radius] duration-300 ease-linear group-hover:translate-y-0 group-hover:rounded-none"
         />
         <span
           aria-hidden
-          className="absolute -inset-x-[15%] bottom-0 -z-10 h-[65%] translate-y-full rounded-[50%_50%_0_0/60%_60%_0_0] bg-primary transition-[translate,border-radius] duration-300 ease-linear group-hover:translate-y-0 group-hover:rounded-none"
+          className="absolute -inset-x-[15%] bottom-0 -z-10 h-[65%] translate-y-[calc(100%+2px)] rounded-[50%_50%_0_0/60%_60%_0_0] bg-primary transition-[translate,border-radius] duration-300 ease-linear group-hover:translate-y-0 group-hover:rounded-none"
         />
         <h3 data-reveal="content" className="text-[clamp(15px,15px+(100vw-420px)*5/348,20px)] leading-[1.2] md:text-subtitle-sm transition-colors duration-300 group-hover:text-white group-hover:delay-75">{title}</h3>
         <div data-reveal="content" className="flex items-center justify-between gap-20 text-description-3 max-lg:text-[clamp(12px,12px+(100vw-420px)*2.8/604,14.8px)]">
