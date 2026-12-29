@@ -38,98 +38,104 @@ const Footer = ({ data }: Props) => {
       </div>
 
       <div className="container relative">
-        <div className="grid gap-x-40 gap-y-40 lg:grid-cols-[1fr_1fr_auto] 3xl:grid-cols-[1.2fr_1fr_auto] lg:items-center">
-          {/* row 1 */}
-          <div ref={introRef} className="lg:self-start">
-            <SectionTitle text={data.title} className="section-title text-white max-3xl:max-w-[20ch]" />
-            <motion.p
-              initial="hidden"
-              animate={introShown ? "show" : "hidden"}
-              variants={moveUpV4(0.15)}
-              className="text-description mt-20 max-w-[40ch] text-white/70"
-            >
-              {data.description}
-            </motion.p>
-            <motion.div
-              initial="hidden"
-              animate={introShown ? "show" : "hidden"}
-              variants={moveUpV4(0.35)}
-              className="mt-40"
-            >
-              <CommonButton label={data.button.label} href={data.button.href} />
-            </motion.div>
-          </div>
-          {/* below lg the logo sits on the right of the contact details (the row-3 logo is hidden there) */}
-          <div className="lg:col-span-2 lg:self-start mt-3 max-lg:flex max-lg:items-start max-lg:justify-between max-lg:gap-20">
-            <div>
-              <motion.a
-                href={`tel:${data.contact.phone.replace(/\s/g, "")}`}
-                initial="hidden"
-                animate={introShown ? "show" : "hidden"}
-                variants={moveUpV4(0.25)}
-                className="text-subtitle block text-white w-fit"
-              >
-                {data.contact.phone}
-              </motion.a>
-              <motion.a
-                href={`mailto:${data.contact.email}`}
-                initial="hidden"
-                animate={introShown ? "show" : "hidden"}
-                variants={moveUpV4(0.35)}
-                className="text-subtitle mt-[10px] block underline text-white w-fit"
-              >
-                {data.contact.email}
-              </motion.a>
+        <div className="grid gap-40">
+          {/* row 1: from lg the contact details follow the title at a set distance;
+              under lg this wrapper drops out and both sit in the grid */}
+          <div className="contents lg:flex lg:items-start lg:gap-x-[110px] min-[1900px]:gap-x-[115px]">
+            <div ref={introRef}>
+              <SectionTitle text={data.title} className="section-title text-white max-lg:max-w-[20ch] lg:whitespace-nowrap" />
               <motion.p
                 initial="hidden"
                 animate={introShown ? "show" : "hidden"}
-                variants={moveUpV4(0.45)}
-                className="text-description mt-20 whitespace-pre-line text-white/70 w-fit"
+                variants={moveUpV4(0.15)}
+                className="text-description mt-20 max-w-[27.65em] text-white/70"
               >
-                {data.contact.address}
+                {data.description}
               </motion.p>
+              <motion.div
+                initial="hidden"
+                animate={introShown ? "show" : "hidden"}
+                variants={moveUpV4(0.35)}
+                className="mt-40"
+              >
+                <CommonButton label={data.button.label} href={data.button.href} />
+              </motion.div>
             </div>
-            <motion.div initial="hidden" animate={introShown ? "show" : "hidden"} variants={moveUpV4(0.35)} className="shrink-0 lg:hidden">
-              <Link href="/" aria-label="Unity Excellence home" className="inline-block">
-                <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[90px] md:w-[110px]" />
-              </Link>
-            </motion.div>
+            {/* below lg the logo sits on the right of the contact details (the row-3 logo is hidden there) */}
+            <div className="mt-3 lg:shrink-0 max-lg:flex max-lg:items-start max-lg:justify-between max-lg:gap-20">
+              <div>
+                <motion.a
+                  href={`tel:${data.contact.phone.replace(/\s/g, "")}`}
+                  initial="hidden"
+                  animate={introShown ? "show" : "hidden"}
+                  variants={moveUpV4(0.25)}
+                  className="text-subtitle block text-white w-fit"
+                >
+                  {data.contact.phone}
+                </motion.a>
+                <motion.a
+                  href={`mailto:${data.contact.email}`}
+                  initial="hidden"
+                  animate={introShown ? "show" : "hidden"}
+                  variants={moveUpV4(0.35)}
+                  className="text-subtitle mt-[10px] block underline text-white w-fit"
+                >
+                  {data.contact.email}
+                </motion.a>
+                <motion.p
+                  initial="hidden"
+                  animate={introShown ? "show" : "hidden"}
+                  variants={moveUpV4(0.45)}
+                  className="text-description mt-20 whitespace-pre-line text-white/70 w-fit"
+                >
+                  {data.contact.address}
+                </motion.p>
+              </div>
+              <motion.div initial="hidden" animate={introShown ? "show" : "hidden"} variants={moveUpV4(0.35)} className="shrink-0 lg:hidden">
+                <Link href="/" aria-label="Unity Excellence home" className="inline-block">
+                  <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[90px] md:w-[110px]" />
+                </Link>
+              </motion.div>
+            </div>
           </div>
 
           {/* row 2 */}
-          <EdgeLine height="h-2.5 3xl:h-3.75" color="border-white/20" direction="center" className="lg:col-span-3" />
+          <EdgeLine height="h-2.5 3xl:h-3.75" color="border-white/20" direction="center" />
 
           {/* row 3 */}
-          {/* shares the links' row, so it rises in on the same uncover */}
-          <motion.div initial="hidden" animate={navShown ? "show" : "hidden"} variants={moveUpV4()} className="max-lg:hidden">
-            <Link href="/" aria-label="Unity Excellence home" className="inline-block">
-              <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[110px] 3xl:w-[116px]" />
-            </Link>
-          </motion.div>
-
-          {/* links start slightly bunched and spread out to their spacing once uncovered, easing just past it before settling */}
-          <nav
-            ref={navRef}
-            className={`flex flex-wrap gap-y-20 transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
-          >
-            {data.navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-subtitle-sm max-md:text-[15px] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
-              >
-                {link.label}
+          {/* from lg the links sit at a set distance from the icons, which hold the right edge */}
+          <div className="contents lg:flex lg:items-center lg:gap-x-[80px] min-[1900px]:gap-x-[87px]">
+            {/* shares the links' row, so it rises in on the same uncover */}
+            <motion.div initial="hidden" animate={navShown ? "show" : "hidden"} variants={moveUpV4()} className="mr-auto shrink-0 max-lg:hidden">
+              <Link href="/" aria-label="Unity Excellence home" className="inline-block">
+                <Image src={data.logo} alt="Unity Excellence" width={116} height={103} className="pointer-events-none h-auto w-[110px] 3xl:w-[116px]" />
               </Link>
-            ))}
-          </nav>
-          {/* the reverse of the links: icons start slightly spread and close in, easing just past their gap before settling */}
-          <div
-            ref={socialsRef}
-            className={`flex transition-[gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2.5" : "gap-4"}`}
-          >
-            {data.socials.map((social) => (
-              <SocialLink key={social.label} {...social} />
-            ))}
+            </motion.div>
+
+            {/* links start slightly bunched and spread out to their spacing once uncovered, easing just past it before settling */}
+            <nav
+              ref={navRef}
+              className={`flex flex-wrap gap-y-20 transition-[column-gap] duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${navShown ? "gap-x-40 3xl:gap-x-50" : "gap-x-[calc(var(--spacing-40)*0.8)] 3xl:gap-x-[calc(var(--spacing-50)*0.8)]"}`}
+            >
+              {data.navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`text-subtitle-sm max-md:text-[15px] whitespace-nowrap transition-colors duration-400 hover:text-white ${pathname === link.href ? "text-white" : "text-white/50"}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            {/* the reverse of the links: icons start slightly spread and close in, easing just past their gap before settling */}
+            <div
+              ref={socialsRef}
+              className={`flex transition-[gap] lg:shrink-0 duration-[1100ms] ease-[cubic-bezier(0.34,2,0.64,1)] ${socialsShown ? "gap-2.5" : "gap-4"}`}
+            >
+              {data.socials.map((social) => (
+                <SocialLink key={social.label} {...social} />
+              ))}
+            </div>
           </div>
         </div>
 
