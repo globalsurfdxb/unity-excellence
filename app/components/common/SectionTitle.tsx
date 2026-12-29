@@ -123,6 +123,8 @@ const SectionTitle = ({ text, className = "", tag: Tag = "h2", play = true, star
                 {wordIndex < words.length - 1 && " "}
               </span>
             ))}
+            {/* the space only shows where the break is hidden */}
+            {lineIndex < lines.length - 1 && " "}
             {lineIndex < lines.length - 1 && <br />}
           </span>
         );
