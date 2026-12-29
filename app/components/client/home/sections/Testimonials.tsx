@@ -14,6 +14,12 @@ type Props = {
   data: typeof testimonialsData;
 };
 
+// seconds the line takes to fill, after which the next quote comes in
+const STAY = 4;
+
+// longer than its track by its faded tip, which is 38% of the track
+const BAR = "absolute inset-y-0 left-0 w-[138%] bg-linear-to-r from-primary from-[72.5%] to-primary/0";
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // the quote marks wipe down, the lines draw from their start
@@ -33,11 +39,15 @@ const Testimonials = ({ data }: Props) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const quotes = useRef<(HTMLQuoteElement | null)[]>([]);
   const authors = useRef<(HTMLDivElement | null)[]>([]);
+  // the line that fills, and a copy that carries the filled part away while the next one already starts
+  const bar = useRef<HTMLDivElement>(null);
+  const lastBar = useRef<HTMLDivElement>(null);
   // the slide on screen, and which way the next change goes
   const shown = useRef(0);
   const direction = useRef(1);
   const entered = useRef(false);
   const change = useRef<gsap.core.Timeline | null>(null);
+  const timer = useRef<gsap.core.Tween | null>(null);
   const total = data.items.length;
 
   const step = (dir: 1 | -1) => {
@@ -99,6 +109,38 @@ const Testimonials = ({ data }: Props) => {
       .add(textIn(newAuthor, dir, splits), 0.7);
   }, [active]);
 
+  // the line slides in along its track: its faded tip leads, and it is solid from end to end when the time is up;
+  // then the next quote comes in
+  useEffect(() => {
+    const [line, last] = [bar.current, lastBar.current];
+    if (total < 2 || !line || reducedMotion()) return;
+    // x: 0 clears the shift in the markup, which gsap would read as pixels and add to its own
+    const fill = gsap.fromTo(
+      line,
+      { x: 0, xPercent: -100 },
+      {
+        x: 0,
+        xPercent: 0,
+        duration: STAY,
+        ease: "none",
+        paused: true,
+        onComplete: () => {
+          direction.current = 1;
+          setActive((active + 1) % total);
+        },
+      },
+    );
+    timer.current = fill;
+    return () => {
+      gsap.fromTo(last, { x: 0, xPercent: gsap.getProperty(line, "xPercent") }, { x: 0, xPercent: 100, duration: 0.6, ease: "power2.inOut", overwrite: true });
+      fill.kill();
+    };
+  }, [active, total]);
+
+  useEffect(() => {
+    timer.current?.paused(!inView);
+  }, [active, inView]);
+
   useEffect(
     () => () => {
       change.current?.kill();
@@ -147,6 +189,10 @@ const Testimonials = ({ data }: Props) => {
 
           <div className="relative mr-[25px] h-px self-center [grid-area:line] lg:mt-30 lg:mr-0 lg:ml-40 lg:w-[calc((100%-var(--space-40))*0.7505)]">
             <motion.span aria-hidden="true" variants={draw("scaleX", 0.2)} className="block h-full origin-left bg-black/10" />
+            <div aria-hidden="true" className="absolute inset-x-0 -top-px h-[3px] overflow-hidden rounded-full">
+              <div ref={lastBar} className={BAR} style={{ transform: "translateX(-100%)" }} />
+              <div ref={bar} className={BAR} style={{ transform: "translateX(-100%)" }} />
+            </div>
           </div>
 
           <div
