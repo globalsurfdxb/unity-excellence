@@ -18,7 +18,7 @@ const Survey = ({ data }: Props) => {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
-        className="relative isolate z-10 aspect-[960/668] overflow-hidden bg-linear-[104.56deg] from-primary from-[56.21%] to-primary-light to-[154.81%] md:aspect-auto md:rounded-r-[10px]"
+        className="relative isolate z-10 aspect-[390/260] overflow-hidden rounded-b-[5px] bg-linear-[104.56deg] from-primary from-[56.21%] to-primary-light to-[154.81%] md:aspect-auto md:rounded-l-none md:rounded-r-[10px]"
       >
         <motion.div
           variants={{ hidden: { clipPath: "inset(0% 100% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
