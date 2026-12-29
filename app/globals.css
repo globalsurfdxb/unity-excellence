@@ -165,6 +165,13 @@ input:-webkit-autofill:active {
 --btn-px: clamp(15px, 15px + (100vw - 1024px) * 5 / 577, 20px);
 --btn-text: clamp(15px, 15px + (100vw - 1024px) * 3 / 577, 18px);
 
+/* fluid gaps, named after their size on phones: 10 → 20px, 15 → 30px, 20 → 40px, 25 → 50px, 30 → 60px between 420px and 1280px */
+--flow-10: clamp(10px, 10px + (100vw - 420px) * 10 / 860, 20px);
+--flow-15: clamp(15px, 15px + (100vw - 420px) * 15 / 860, 30px);
+--flow-20: clamp(20px, 20px + (100vw - 420px) * 20 / 860, 40px);
+--flow-25: clamp(25px, 25px + (100vw - 420px) * 25 / 860, 50px);
+--flow-30: clamp(30px, 30px + (100vw - 420px) * 30 / 860, 60px);
+
 /* below 1280px some sizes run smaller, after the tokens above so they take over:
    text-26 → 18px at 420px, 22px at 1280px; space-30 → 16px at 420px, 22px at 1280px */
 @media (max-width: 1279.98px) {
