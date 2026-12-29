@@ -25,7 +25,7 @@ const Testimonials = ({ data }: Props) => {
 
         {/* from lg a quote mark stands on either side of the text */}
         <div
-          className="relative mt-[20px] grid grid-cols-[1fr_auto] [grid-template-areas:'line_count'_'quote_quote'] md:mt-50 lg:grid-cols-[23.66%_auto_1fr] lg:[grid-template-areas:'open_count_line'_'open_._quote']"
+          className="relative mt-[20px] grid grid-cols-[1fr_auto] [grid-template-areas:'line_count'_'quote_quote'_'author_author'] md:mt-50 lg:grid-cols-[23.66%_auto_1fr] lg:[grid-template-areas:'open_count_line'_'open_._quote'_'open_._author']"
         >
           <div className="w-[44%] self-start [grid-area:open] max-lg:hidden">
             <Image src={data.marks.open} alt="" width={179} height={385} draggable={false} className="h-auto w-full" />
@@ -68,6 +68,28 @@ const Testimonials = ({ data }: Props) => {
             ))}
           </div>
 
+          {/* its width follows the small text: 554px where that is 18px */}
+          <div className="relative mt-80 grid py-20 text-[clamp(12px,12px+(100vw-420px)*3/604,15px)] [grid-area:author] lg:ml-40 lg:w-[30.78em] lg:text-[clamp(15px,15px+(100vw-1024px)*3/896,18px)]">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-black/8" />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-black/8" />
+            {data.items.map((item, i) => (
+              <div
+                key={i}
+                aria-hidden={i !== active}
+                className={`${i === active ? "" : "invisible"} [grid-area:1/1]`}
+              >
+                <p className="text-subtitle-sm text-black">{item.name}</p>
+                <p className="mt-[10px] text-balance leading-[1.22222] text-secondary">
+                  {/* the rule stays with the first part where the line is too narrow for both */}
+                  <span className="whitespace-nowrap">
+                    {item.role}
+                    <span className="pr-[0.25em] pl-[0.5em]">|</span>
+                  </span>{" "}
+                  {item.place}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
