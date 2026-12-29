@@ -141,14 +141,15 @@ const Footer = ({ data }: Props) => {
         </div>
 
         <div className="mt-100 max-md:mt-(--flow-30) flex flex-col-reverse gap-20 text-description-2 text-white/40 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-x-40 gap-y-[10px]">
+          {/* left out on phones, as in the design */}
+          <div className="flex flex-wrap gap-x-40 gap-y-[10px] max-md:hidden">
             {data.legalLinks.map((link) => (
               <Link key={link.label} href={link.href} className="transition-colors duration-400 hover:text-white">
                 {link.label}
               </Link>
             ))}
           </div>
-          <p>{data.copyright}</p>
+          <p className="max-md:text-[clamp(10px,10px+(100vw-420px)*2.8/348,12.8px)] max-md:leading-none max-md:text-white/70">{data.copyright}</p>
         </div>
       </div>
     </footer>
