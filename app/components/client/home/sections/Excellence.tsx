@@ -19,15 +19,15 @@ const Excellence = ({ data }: Props) => {
   return (
     // tighter than the other sections on phones: 50px, easing to the shared spacing at md
     <section className="bg-cream-background section-spacing max-md:py-[clamp(50px,50px+(100vw-420px)*30/348,80px)]">
-      <div className="container flex flex-col lg:flex-row gap-80 lg:justify-between">
+      <div className="container flex flex-col gap-[clamp(30px,30px+(100vw-420px)*19/348,49px)] md:gap-80 lg:flex-row lg:justify-between">
         <div>
-          <SectionTitle text={data.title} className="section-title" />
+          <SectionTitle text={data.title} className="section-title max-md:[&_br]:hidden" />
           <motion.p
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
             variants={moveUp(0.07)}
-            className="text-description mt-20 max-w-[47ch] text-secondary"
+            className="text-description mt-[10px] max-w-[47ch] md:mt-20 text-secondary"
           >
             {data.description}
           </motion.p>
