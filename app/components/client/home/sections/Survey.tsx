@@ -30,8 +30,9 @@ const Survey = ({ data }: Props) => {
         </motion.div>
       </motion.div>
 
-      <div className="flex flex-col justify-center md:-ml-[15px] bg-linear-[255.44deg] from-primary from-[56.21%] to-primary-light to-[154.81%] pl-20 py-100 text-white pr-30 md:pl-100 lg:pl-120 3xl:pl-[135px]">
-        <SectionTitle text={data.title} className="hero-title" />
+      {/* reaches a little under the image, so its colour shows behind the image's round corners */}
+      <div className="flex flex-col justify-center max-md:-mt-[5px] md:-ml-[15px] bg-linear-[255.44deg] from-primary from-[56.21%] to-primary-light to-[154.81%] px-[16px] pt-[55px] pb-[50px] text-white md:py-100 md:pr-30 md:pl-100 lg:pl-120 3xl:pl-[135px]">
+        <SectionTitle text={data.title} className="hero-title max-md:[&_br]:hidden" />
         <motion.p
           initial="hidden"
           whileInView="show"
