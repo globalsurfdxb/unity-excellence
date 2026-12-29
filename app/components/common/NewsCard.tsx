@@ -30,9 +30,9 @@ const NewsCard = ({ image, title, category, date, href }: Props) => {
           className="absolute -inset-x-[15%] bottom-0 -z-10 h-[65%] translate-y-full rounded-[50%_50%_0_0/60%_60%_0_0] bg-primary transition-[translate,border-radius] duration-300 ease-linear group-hover:translate-y-0 group-hover:rounded-none"
         />
         <h3 data-reveal="content" className="text-[clamp(15px,15px+(100vw-420px)*5/348,20px)] leading-[1.2] md:text-subtitle-sm transition-colors duration-300 group-hover:text-white group-hover:delay-75">{title}</h3>
-        <div data-reveal="content" className="flex items-center justify-between gap-20 text-description-3">
-          {/* below lg the pill matches the buttons: same height, side padding and text size */}
-          <span className="rounded-full border border-border-color px-[10px] py-[10px] max-h-[41px] max-lg:flex max-lg:h-(--btn-size) max-lg:items-center max-lg:px-(--btn-px) max-lg:py-0 max-lg:text-description-2 text-secondary transition-colors duration-300 group-hover:border-white/40 group-hover:text-white group-hover:delay-200">
+        <div data-reveal="content" className="flex items-center justify-between gap-20 text-description-3 max-lg:text-[clamp(12px,12px+(100vw-420px)*2.8/604,14.8px)]">
+          {/* below lg the pill has a set height: 26px at 420px → 40px at 1024px */}
+          <span className="rounded-full border border-border-color px-[10px] py-[10px] max-h-[41px] whitespace-nowrap max-lg:flex max-lg:h-[clamp(26px,26px+(100vw-420px)*14/604,40px)] max-lg:items-center max-lg:py-0 text-secondary transition-colors duration-300 group-hover:border-white/40 group-hover:text-white group-hover:delay-200">
             {category}
           </span>
           <span className="text-secondary transition-colors duration-300 group-hover:text-white group-hover:delay-200">{date}</span>
