@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import type { SplitText } from "gsap/SplitText";
+import { motion, type Variants } from "motion/react";
 import Image from "next/image";
 import { testimonialsData } from "../data";
 import SectionTitle from "@/app/components/common/SectionTitle";
@@ -14,6 +15,17 @@ type Props = {
 };
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// the quote marks wipe down, the lines draw from their start
+const wipe = (delay = 0): Variants => ({
+  hidden: { clipPath: "inset(0% 0% 100% 0%)", y: -30 },
+  show: { clipPath: "inset(0% 0% 0% 0%)", y: 0, transition: { duration: 1.2, delay, ease: [0.76, 0, 0.24, 1] } },
+});
+const draw = (axis: "scaleX" | "scaleY", delay = 0) =>
+  ({
+    hidden: { [axis]: 0 },
+    show: { [axis]: 1, transition: { duration: 1.2, delay, ease: [0.76, 0, 0.24, 1] } },
+  }) as Variants;
 
 const Testimonials = ({ data }: Props) => {
   const [active, setActive] = useState(0);
@@ -102,20 +114,24 @@ const Testimonials = ({ data }: Props) => {
         <SectionTitle text={data.title} className="section-title" />
 
         {/* below lg: line and counter, the text, and the closing mark behind its end; from lg a mark stands on either side of the text */}
-        <div
+        <motion.div
           ref={contentRef}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "0px 0px -25% 0px" }}
           className="relative mt-[20px] grid grid-cols-[1fr_auto] [grid-template-areas:'line_count'_'quote_quote'_'author_author'] md:mt-50 lg:grid-cols-[23.66%_auto_1fr] lg:[grid-template-areas:'open_count_line'_'open_._quote'_'open_._author']"
         >
-          <div className="w-[44%] self-start [grid-area:open] max-lg:hidden">
+          <motion.div variants={wipe()} className="w-[44%] self-start [grid-area:open] max-lg:hidden">
             <Image src={data.marks.open} alt="" width={179} height={385} draggable={false} className="h-auto w-full" />
-          </div>
-          <div
+          </motion.div>
+          <motion.div
+            variants={wipe(0.3)}
             className="absolute top-0 right-0 -mt-[15px] w-[clamp(39.5px,39.5px+(100vw-420px)*7/604,46.5px)] [grid-area:author] lg:mt-100 lg:w-[7.57%] lg:[grid-area:quote]"
           >
             <Image src={data.marks.close} alt="" width={91} height={195} draggable={false} className="h-auto w-full" />
-          </div>
+          </motion.div>
 
-          <span aria-hidden="true" className="absolute inset-y-0 left-[23.66%] w-px bg-black/8 max-lg:hidden" />
+          <motion.span aria-hidden="true" variants={draw("scaleY", 0.1)} className="absolute inset-y-0 left-[23.66%] w-px origin-top bg-black/8 max-lg:hidden" />
 
           {/* also the button to the next quote, for those who can't swipe */}
           <button
@@ -130,7 +146,7 @@ const Testimonials = ({ data }: Props) => {
           </button>
 
           <div className="relative mr-[25px] h-px self-center [grid-area:line] lg:mt-30 lg:mr-0 lg:ml-40 lg:w-[calc((100%-var(--space-40))*0.7505)]">
-            <span aria-hidden="true" className="block h-full bg-black/10" />
+            <motion.span aria-hidden="true" variants={draw("scaleX", 0.2)} className="block h-full origin-left bg-black/10" />
           </div>
 
           <div
@@ -151,8 +167,8 @@ const Testimonials = ({ data }: Props) => {
 
           {/* its width follows the small text: 554px where that is 18px */}
           <div className="relative mt-[50px] grid py-[10px] text-[clamp(12px,12px+(100vw-420px)*3/604,15px)] [grid-area:author] lg:mt-80 lg:py-20 lg:ml-40 lg:w-[30.78em] lg:text-[clamp(15px,15px+(100vw-1024px)*3/896,18px)]">
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-black/8" />
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-black/8" />
+            <motion.span aria-hidden="true" variants={draw("scaleX", 0.4)} className="absolute inset-x-0 top-0 h-px origin-left bg-black/8" />
+            <motion.span aria-hidden="true" variants={draw("scaleX", 0.55)} className="absolute inset-x-0 bottom-0 h-px origin-left bg-black/8" />
             {data.items.map((item, i) => (
               <div
                 key={i}
@@ -173,7 +189,7 @@ const Testimonials = ({ data }: Props) => {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
